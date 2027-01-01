@@ -422,7 +422,7 @@
     const highlights = productText(product, 'highlights') || [];
     const specs = productText(product, 'specs') || [];
     const pdfButtons = product.pdfs.map(([code, file]) =>
-      `<a class="btn btn-ghost" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">${icon('pdf')} PDF ${escapeHtml(pdfLanguageLabel(code))}</a>`
+      `<a class="btn btn-ghost btn-sm" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">${icon('pdf')} PDF ${escapeHtml(pdfLanguageLabel(code))}</a>`
     ).join('');
     const galleryAriaLabel = escapeHtml(gallery[0] ? gallery[0].caption : product.name);
 
@@ -452,6 +452,8 @@
             <div class="detail-actions">
               ${product.firmware.length ? `<button class="btn btn-primary" type="button" data-scroll-to="flash-panel">${icon('bolt')} ${escapeHtml(t('common.browserFlash'))}</button>` : ''}
               <a class="btn btn-secondary" href="${repoUrl(product)}" target="_blank" rel="noopener">${icon('github')} ${escapeHtml(t('common.githubRepo'))}</a>
+            </div>
+            <div class="detail-pdf-row">
               ${pdfButtons}
             </div>
           </div>
