@@ -345,9 +345,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       '240×240 TFT · AMS trays',
       '240×240 TFT · OTA progress',
       'Hardware · TFT module',
-      'Hardware · assembly',
-      'Hardware · enclosure',
-      'Hardware · PCB'
+      'Hardware · assembly'
     ],
     flashNote: 'Connect the ESP32 board via USB-C and put it into bootloader mode if needed. The firmware is written as a factory image at address 0x0.'
   },

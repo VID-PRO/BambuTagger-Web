@@ -42,9 +42,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/ams-c/display-printer-ams.png', '240×240-TFT · AMS-Fächer'],
       ['assets/screenshots/ams-c/display-ota.png', '240×240-TFT · OTA-Fortschritt'],
       ['assets/screenshots/ams-c/hardware-tft01.jpg', 'Hardware · TFT-Modul'],
-      ['assets/screenshots/ams-c/hardware-tft02.jpg', 'Hardware · Aufbau'],
-      ['assets/screenshots/ams-c/hardware-case.png', 'Hardware · Gehäuse'],
-      ['assets/screenshots/ams-c/hardware-pcb.png', 'Hardware · Platine']
+      ['assets/screenshots/ams-c/hardware-tft02.jpg', 'Hardware · Aufbau']
     ],
     pdfs: [
       ['English', 'BambuTagger-AMS-C-en.pdf'],
