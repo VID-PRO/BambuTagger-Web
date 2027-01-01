@@ -344,9 +344,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/spoolbuddy/printer.png', 'Web-UI · Drucker und AMS-Fächer'],
       ['assets/screenshots/spoolbuddy/network.png', 'Web-UI · Netzwerk'],
       ['assets/screenshots/spoolbuddy/system.png', 'Web-UI · System & Firmware'],
-      ['assets/screenshots/spoolbuddy/display-pandatouch-ams.png', 'Touchdisplay · AMS-Ansicht auf dem Panda Touch'],
-      ['assets/screenshots/spoolbuddy/hardware-pandatouch-case.jpg', 'Hardware · Panda-Touch-NFC-Cover'],
-      ['assets/screenshots/spoolbuddy/hardware-wt32-case.jpg', 'Hardware · WT32-Handheld-Case']
+      ['assets/screenshots/spoolbuddy/display-pandatouch-ams.png', 'Touchdisplay · AMS-Ansicht auf dem Panda Touch']
     ],
     pdfs: [
       ['English', 'BambuTagger-SpoolBuddy-en.pdf'],

@@ -536,9 +536,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Printer and AMS trays',
       'Web UI · Network',
       'Web UI · System & firmware',
-      'Touchscreen · AMS view on the Panda Touch',
-      'Hardware · Panda Touch NFC cover',
-      'Hardware · WT32 handheld case'
+      'Touchscreen · AMS view on the Panda Touch'
     ],
     flashNote: 'Choose the board and label printer variant that matches your hardware. All SpoolBuddy images are factory images for ESP32-S3 and are flashed at address 0x0.'
   },
