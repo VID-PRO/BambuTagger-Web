@@ -363,7 +363,6 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/spoolbuddy/display-pandatouch-write.png', 'Touchdisplay · Schreibmenü auf dem Panda Touch'],
       ['assets/screenshots/spoolbuddy/display-wt32-ams.png', 'Touchdisplay · AMS-Ansicht bei 480×320 (WT32-SC01 Plus)'],
       ['assets/screenshots/spoolbuddy/display-wt32-nfc-spool.png', 'Touchdisplay · NFC-Spule bei 480×320 (WT32-SC01 Plus)'],
-      ['assets/screenshots/spoolbuddy/display-wt32-quick-weight.png', 'Touchdisplay · Schnellwaage bei 480×320 (WT32-SC01 Plus)'],
     ],
     pdfs: [
       ['English', 'BambuTagger-SpoolBuddy-en.pdf'],

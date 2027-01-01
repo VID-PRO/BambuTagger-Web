@@ -550,7 +550,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Touchscreen · Write menu on the Panda Touch',
       'Touchscreen · AMS view at 480×320 (WT32-SC01 Plus)',
       'Touchscreen · NFC spool at 480×320 (WT32-SC01 Plus)',
-      'Touchscreen · Quick weight at 480×320 (WT32-SC01 Plus)',
     ],
     flashNote: 'Choose the board and label printer variant that matches your hardware. All SpoolBuddy images are factory images for ESP32-S3 and are flashed at address 0x0.'
   },
