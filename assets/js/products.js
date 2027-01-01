@@ -346,8 +346,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', 'NFC', 'Bambuddy', 'ESPHome', 'Touch'],
     version: 'v3.3.1',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/spoolbuddy/display-pandatouch-ams.png',
-    heroFit: 'contain',
+    hero: 'assets/screenshots/spoolbuddy/mockup.png',
     gallery: [
       ['assets/screenshots/spoolbuddy/overview.png', 'Web-UI · Übersicht mit Backend-, Drucker- und NFC-Status'],
       ['assets/screenshots/spoolbuddy/inventory.png', 'Web-UI · Inventar mit Spulen, Lagerorten und Aktionen'],
