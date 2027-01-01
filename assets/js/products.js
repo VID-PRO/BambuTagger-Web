@@ -143,6 +143,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     hero: 'assets/screenshots/drybuddy/mockup.png',
     gallery: [
       ['assets/screenshots/drybuddy/web-overview.png', 'Web-UI · Übersicht mit Status, Temperatur/Feuchte, Heizung/Lüfter und Trocknungsfortschritt'],
+      ['assets/screenshots/drybuddy/web-profiles.png', 'Web-UI · Profile mit acht editierbaren Trocknungsprofilen'],
       ['assets/screenshots/drybuddy/display-running.png', '2,0″-Display · Trocknungsstatus mit Profil, Fortschritt, Restzeit und WLAN-Icon']
     ],
     pdfs: [

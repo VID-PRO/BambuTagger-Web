@@ -408,6 +408,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     chips: ['ESP32', 'M5Stack', 'Dryer', 'MQTT', 'Web UI'],
     gallery: [
       'Web UI · Overview with status, temperature/humidity, heater/fan and drying progress',
+      'Web UI · Profiles with eight editable drying presets',
       '2.0″ display · drying status with profile, progress, remaining time and Wi-Fi icon'
     ],
     flashNote: 'This firmware is built for the M5Stack Basic / Core (ESP32) and is written as a factory image at address 0x0. Not suitable for M5Stack Core2 or CoreS3.'
