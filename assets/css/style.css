@@ -20,7 +20,7 @@ body{
     radial-gradient(980px 560px at 84% -10%,rgba(43,209,167,.10),transparent 62%),
     radial-gradient(760px 480px at 6% 104%,rgba(43,209,167,.055),transparent 60%),
     var(--bg);
-  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:clip;
 }
 ::selection{background:rgba(43,209,167,.3)}
 img{max-width:100%;display:block}
@@ -127,9 +127,9 @@ button.icon-btn{font:inherit;padding:0}
 
 .hero-stage{position:relative;min-height:460px;isolation:isolate;display:flex;align-items:center;justify-content:center}
 .hero-stage::before{
-  content:"";position:absolute;inset:8% 4% 6% 6%;border-radius:50%;
-  background:radial-gradient(circle,rgba(43,209,167,.26),rgba(43,209,167,.04) 58%,transparent 72%);
-  filter:blur(24px);z-index:-1;
+  content:"";position:absolute;inset:-16% -14% -10% -14%;border-radius:50%;
+  background:radial-gradient(ellipse at center,rgba(43,209,167,.38),rgba(43,209,167,.19) 38%,rgba(43,209,167,.07) 60%,transparent 78%);
+  filter:blur(30px);z-index:-1;pointer-events:none;
 }
 .hero-collage{width:100%;height:auto;max-width:660px;object-fit:contain;filter:drop-shadow(0 20px 42px rgba(0,0,0,.35))}
 
