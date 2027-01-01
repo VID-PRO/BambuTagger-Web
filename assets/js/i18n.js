@@ -610,7 +610,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · System',
       'Display · Read tag',
       'Display · Write menu',
-      'Hardware · BambuTagger-Touch with 5″ display',
       'Display · BambuMan library',
       'Display · Color picker',
       'Display · GitHub library',

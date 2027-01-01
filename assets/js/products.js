@@ -470,7 +470,6 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/touch/system.png', 'Web-UI · System'],
       ['assets/screenshots/touch/display-read.png', 'Display · Tag lesen'],
       ['assets/screenshots/touch/display-write-menu.png', 'Display · Schreibmenü'],
-      ['assets/screenshots/touch/hardware-touch.jpg', 'Hardware · BambuTagger-Touch mit 5″-Display'],
       ['assets/screenshots/touch/display-bambuman-library.png', 'Display · BambuMan-Bibliothek'],
       ['assets/screenshots/touch/display-color-picker.png', 'Display · Farbauswahl'],
       ['assets/screenshots/touch/display-github-library.png', 'Display · GitHub-Bibliothek'],
