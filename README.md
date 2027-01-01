@@ -56,6 +56,7 @@ Für die Aufnahme neuer Firmware-Versionen:
 | --- | --- | --- |
 | BambuTagger-AMS-C | ESP32 Dev Module | v1.3.3 |
 | BambuTagger-Console | Sunton ESP32-8048S043 | v1.4.1 |
+| BambuTagger-DryBuddy | M5Stack Basic (ESP32) | v1.0.10 |
 | BambuTagger-Gateway | Seeed XIAO ESP32-S3 | v1.1.8 |
 | BambuTagger-Knomi | Panda Knomi (ESP32-WROVER) | v1.1.4 |
 | BambuTagger-LabelBuddy | M5Stack Atom Lite (ESP32-PICO-D4) | v1.4.1 |

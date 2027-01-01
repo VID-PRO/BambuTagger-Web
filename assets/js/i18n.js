@@ -384,6 +384,34 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'This firmware is built for the Sunton ESP32-8048S043 with its 800×480 display and GT911 touch controller.'
   },
+  'drybuddy': {
+    tagline: 'Filament dryer controller for M5Stack Basic',
+    short: 'Turns an M5Stack Basic into a dryer controller with heater, fan, climate sensor, web UI and MQTT.',
+    description: 'DryBuddy turns an M5Stack Basic into a local controller for DIY filament dryers and drying boxes. It reads temperature and humidity on the Grove port, switches the heater and fan, shows the status on the 2.0″ display and provides a web UI with MQTT/Home Assistant integration and GitHub OTA.',
+    highlights: [
+      'Eight freely configurable drying presets with editable name, target temperature and duration',
+      'Climate sensor on the Grove port: BME280, SHT31/35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21',
+      '2.0″ display with drying status, progress, remaining time, Wi-Fi icon, error messages and screensaver',
+      'BambuTagger-style web UI with live control, presets, MQTT and GitHub OTA including progress on the display',
+      'Optional MQTT broker with Home Assistant Discovery for sensors, heater, fan and status'
+    ],
+    specs: [
+      ['Controller', 'M5Stack Basic / Core (ESP32-D0WDQ6, 4 MB flash)'],
+      ['Display', '2.0″ 320×240 TFT (ILI9342C)'],
+      ['Sensor', 'I²C on Grove port A (BME280, SHT3x, SHT4x, SHT21/Si7021, AHT20/21)'],
+      ['Outputs', 'Heater GPIO26, fan GPIO16 (relay/SSR/MOSFET)'],
+      ['Safety', 'Over-temperature cutoff at 75 °C, sensor timeout, latched error, fan cooldown'],
+      ['Connectivity', '2.4 GHz Wi-Fi, MQTT, Home Assistant Discovery, ArduinoOTA, GitHub OTA'],
+      ['Firmware', 'v1.0.10'],
+      ['License', 'AGPL-3.0']
+    ],
+    chips: ['ESP32', 'M5Stack', 'Dryer', 'MQTT', 'Web UI'],
+    gallery: [
+      'Web UI · Overview with status, temperature/humidity, heater/fan and drying progress',
+      '2.0″ display · drying status with profile, progress, remaining time and Wi-Fi icon'
+    ],
+    flashNote: 'This firmware is built for the M5Stack Basic / Core (ESP32) and is written as a factory image at address 0x0. Not suitable for M5Stack Core2 or CoreS3.'
+  },
   'gateway': {
     tagline: 'MQTT, camera and FTPS bridge for Bambu Lab',
     short: 'Lifts the 3-connection limit and shares MQTT, camera and FTPS with up to ten clients.',

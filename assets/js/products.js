@@ -111,6 +111,53 @@ window.BAMBUTAGGER_PRODUCTS = [
     flashNote: 'Die Firmware ist für das Sunton ESP32-8048S043 mit 800×480-Display und GT911-Touch ausgelegt.'
   },
   {
+    slug: 'drybuddy',
+    name: 'DryBuddy',
+    fullName: 'BambuTagger-DryBuddy',
+    repo: 'BambuTagger-DryBuddy',
+    category: 'display',
+    categoryLabel: 'Displays & Bedienung',
+    tagline: 'Filamenttrockner-Steuerung für M5Stack Basic',
+    short: 'M5Stack Basic wird zur Trocknersteuerung mit Heizung, Lüfter, Klimasensor, Web-UI und MQTT.',
+    description: 'DryBuddy macht aus einem M5Stack Basic eine lokale Steuerung für DIY-Filamenttrockner und Trockenboxen. Das Gerät liest Temperatur und Luftfeuchtigkeit am Grove-Port, schaltet Heizung und Lüfter, zeigt den Status auf dem 2,0″-Display und bietet eine Web-UI mit MQTT-/Home-Assistant-Anbindung sowie GitHub-OTA.',
+    highlights: [
+      'Acht frei konfigurierbare Trocknungsprofile mit editierbarem Namen, Zieltemperatur und Dauer',
+      'Klimasensor am Grove-Port: BME280, SHT31/35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21',
+      '2,0″-Display mit Trocknungsstatus, Fortschritt, Restzeit, WLAN-Icon, Fehlermeldungen und Screensaver',
+      'Web-UI im BambuTagger-Design mit Live-Steuerung, Profilen, MQTT und GitHub-OTA inklusive Fortschrittsanzeige auf dem Display',
+      'Optionaler MQTT-Broker mit Home-Assistant-Discovery für Sensoren, Heizung, Lüfter und Status'
+    ],
+    specs: [
+      ['Controller', 'M5Stack Basic / Core (ESP32-D0WDQ6, 4 MB Flash)'],
+      ['Display', '2,0″ 320×240 TFT (ILI9342C)'],
+      ['Sensor', 'I²C am Grove-Port A (BME280, SHT3x, SHT4x, SHT21/Si7021, AHT20/21)'],
+      ['Ausgänge', 'Heizung GPIO26, Lüfter GPIO16 (Relais/SSR/MOSFET)'],
+      ['Sicherheit', 'Übertemperaturabschaltung bei 75 °C, Sensor-Timeout, Fehler-Latch, Lüfter-Nachlauf'],
+      ['Konnektivität', 'WLAN 2,4 GHz, MQTT, Home Assistant Discovery, ArduinoOTA, GitHub-OTA'],
+      ['Firmware', 'v1.0.10'],
+      ['Lizenz', 'AGPL-3.0']
+    ],
+    chips: ['ESP32', 'M5Stack', 'Trockner', 'MQTT', 'Web-UI'],
+    version: 'v1.0.10',
+    license: 'AGPL-3.0',
+    hero: 'assets/screenshots/drybuddy/mockup.png',
+    gallery: [
+      ['assets/screenshots/drybuddy/web-overview.png', 'Web-UI · Übersicht mit Status, Temperatur/Feuchte, Heizung/Lüfter und Trocknungsfortschritt'],
+      ['assets/screenshots/drybuddy/display-running.png', '2,0″-Display · Trocknungsstatus mit Profil, Fortschritt, Restzeit und WLAN-Icon']
+    ],
+    pdfs: [
+      ['English', 'BambuTagger-DryBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-DryBuddy-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-DryBuddy', file: 'BambuTagger-DryBuddy.3mf' },
+    ],
+    firmware: [
+      { key: 'default', label: 'M5Stack Basic (ESP32)', chip: 'ESP32', version: '1.0.10', manifest: 'firmware/drybuddy.json', file: 'firmware/drybuddy-1.0.10.bin' }
+    ],
+    flashNote: 'Die Firmware ist für den M5Stack Basic / Core (ESP32) gebaut und wird als Factory-Image ab Adresse 0x0 geschrieben. Nicht für M5Stack Core2 oder CoreS3 geeignet.'
+  },
+  {
     slug: 'gateway',
     name: 'Gateway',
     fullName: 'BambuTagger-Gateway',

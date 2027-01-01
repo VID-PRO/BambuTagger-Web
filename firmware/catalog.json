@@ -23,6 +23,18 @@
       "manifestName": "Console · Sunton ESP32-8048S043"
     }
   ],
+  "drybuddy": [
+    {
+      "key": "default",
+      "label": "M5Stack Basic (ESP32)",
+      "chipFamily": "ESP32",
+      "version": "1.0.10",
+      "file": "drybuddy-1.0.10.bin",
+      "sha256": "cb979091b6af0a6fd08a14b319fa03af27d6149e69ccf51b4a75588108148a3c",
+      "manifest": "drybuddy.json",
+      "manifestName": "DryBuddy · M5Stack Basic (ESP32)"
+    }
+  ],
   "gateway": [
     {
       "key": "default",

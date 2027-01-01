@@ -1,0 +1,16 @@
+{
+  "name": "DryBuddy · M5Stack Basic (ESP32)",
+  "version": "1.0.10",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "drybuddy-1.0.10.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
