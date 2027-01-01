@@ -2,13 +2,10 @@
   'use strict';
 
   const PRODUCTS = Array.isArray(window.BAMBUTAGGER_PRODUCTS) ? window.BAMBUTAGGER_PRODUCTS : [];
+  const EN_PRODUCTS = window.BAMBUTAGGER_EN_PRODUCTS || {};
+  const I18N = window.BAMBUTAGGER_I18N || { de: {}, en: {} };
   const BY_SLUG = new Map(PRODUCTS.map((p) => [p.slug, p]));
-  const CATEGORIES = [
-    { key: 'all', label: 'Alle' },
-    { key: 'display', label: 'Displays & Bedienung' },
-    { key: 'rfid', label: 'RFID & Spulen' },
-    { key: 'infra', label: 'Bridges & Server' }
-  ];
+  const CATEGORY_KEYS = ['all', 'display', 'rfid', 'infra'];
   const BOARD_LABELS = {
     wt32: 'WT32-SC01 Plus',
     pandatouch: 'Panda Touch',
@@ -20,6 +17,7 @@
     label: 'Label Printer'
   };
 
+  let lang = loadLanguage();
   const catalogState = { filter: 'all', query: '' };
   const lightboxState = { items: [], index: 0, opener: null };
 
@@ -37,6 +35,64 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#39;');
 
+  function loadLanguage() {
+    try {
+      const saved = window.localStorage.getItem('bt_lang');
+      if (saved === 'de' || saved === 'en') return saved;
+    } catch (error) {
+      /* localStorage can be blocked in private contexts */
+    }
+    return 'de';
+  }
+
+  function saveLanguage(value) {
+    try {
+      window.localStorage.setItem('bt_lang', value);
+    } catch (error) {
+      /* ignore */
+    }
+  }
+
+  function lookup(path) {
+    const read = (dict) => path.split('.').reduce((obj, key) => (obj == null ? undefined : obj[key]), dict);
+    let value = read(I18N[lang]);
+    if (value === undefined) value = read(I18N.de);
+    return value;
+  }
+
+  function t(path, vars) {
+    const value = lookup(path);
+    if (typeof value !== 'string') return value == null ? path : value;
+    if (!vars) return value;
+    return value.replace(/\{(\w+)\}/g, (_, key) => (vars[key] == null ? `{${key}}` : vars[key]));
+  }
+
+  function categoryLabel(key) {
+    return t(`categories.${key}`);
+  }
+
+  function productText(product, field) {
+    if (lang === 'en') {
+      const translation = EN_PRODUCTS[product.slug];
+      if (translation && translation[field] !== undefined) return translation[field];
+    }
+    return product[field];
+  }
+
+  function productGallery(product) {
+    const translation = lang === 'en' ? EN_PRODUCTS[product.slug] : null;
+    return product.gallery.map(([src, caption], index) => ({
+      src,
+      caption: translation && translation.gallery && translation.gallery[index] ? translation.gallery[index] : caption
+    }));
+  }
+
+  function pdfLanguageLabel(code) {
+    if (code === 'Deutsch') return t('common.german');
+    if (code === 'English') return t('common.english');
+    return code;
+  }
+
   const ICONS = {
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -50,7 +106,6 @@
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Zm0 14A2.5 2.5 0 0 1 7.5 17H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8m8-8-9-1.5M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    usb: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v14m0 0-3-3m3 3 3-3M8 8l4-3 4 3M5 18h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     browser: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
   };
 
@@ -67,6 +122,44 @@
     const flashable = PRODUCTS.filter((p) => p.firmware.length > 0).length;
     const variants = PRODUCTS.reduce((sum, p) => sum + p.firmware.length, 0);
     return { pdfs, flashable, variants };
+  }
+
+  /* ---------------------------------------------------------------------
+   * Static language bindings
+   * ------------------------------------------------------------------- */
+  function applyStaticTranslations() {
+    document.documentElement.lang = lang;
+    const meta = $('#metaDescription');
+    if (meta) meta.setAttribute('content', t('metaDescription'));
+    $$('[data-i18n]').forEach((el) => {
+      const value = t(el.dataset.i18n);
+      if (typeof value === 'string') el.textContent = value;
+    });
+    const toggle = $('#menuToggle');
+    if (toggle) {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-label', expanded ? t('nav.menuClose') : t('nav.menuOpen'));
+    }
+    const langSwitch = $('#langSwitch');
+    if (langSwitch) {
+      langSwitch.setAttribute('aria-label', t('nav.language'));
+      $$('[data-lang]', langSwitch).forEach((btn) => {
+        const active = btn.dataset.lang === lang;
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('aria-pressed', String(active));
+      });
+    }
+  }
+
+  function changeLanguage(nextLang) {
+    if (nextLang !== 'de' && nextLang !== 'en') return;
+    if (nextLang === lang) return;
+    const scrollY = window.scrollY;
+    lang = nextLang;
+    saveLanguage(lang);
+    applyStaticTranslations();
+    handleRoute();
+    window.setTimeout(() => window.scrollTo(0, scrollY), 80);
   }
 
   /* ---------------------------------------------------------------------
@@ -110,31 +203,36 @@
    * Home
    * ------------------------------------------------------------------- */
   function renderHome(scrollSection) {
-    document.title = 'BambuTagger – Produkte & Browser-Flasher';
+    document.title = t('home.pageTitle');
     const stats = productStats();
+    const proof = t('home.proof');
+    const proofValues = [PRODUCTS.length, stats.pdfs, stats.flashable, stats.variants];
+    const tags = t('home.tags');
+    const steps = t('home.steps');
+
     main.innerHTML = `
       <div class="page-enter">
         <section class="home-hero" aria-labelledby="heroTitle">
           <div class="hero-copy">
-            <span class="eyebrow">BambuTagger Ökosystem</span>
-            <h1 class="hero-title" id="heroTitle">Smarte Werkzeuge für deinen <span class="accent">Druckalltag.</span></h1>
-            <p class="hero-lead">Von der Regal-Anzeige über RFID-Tools bis zur MQTT-Bridge: Entdecke alle BambuTagger-Projekte, lies die Dokumentation als PDF, sieh dir echte Screenshots an – und flashe die passende Firmware direkt im Browser.</p>
+            <span class="eyebrow">${escapeHtml(t('home.heroEyebrow'))}</span>
+            <h1 class="hero-title" id="heroTitle">${t('home.heroTitle')}</h1>
+            <p class="hero-lead">${escapeHtml(t('home.heroLead'))}</p>
             <div class="hero-actions">
-              <a class="btn btn-primary btn-lg" href="#/produkte">Produkte entdecken ${icon('arrow')}</a>
-              <a class="btn btn-secondary btn-lg" href="#/flasher">${icon('bolt')} Browser-Flasher</a>
+              <a class="btn btn-primary btn-lg" href="#/produkte">${escapeHtml(t('home.exploreProducts'))} ${icon('arrow')}</a>
+              <a class="btn btn-secondary btn-lg" href="#/flasher">${icon('bolt')} ${escapeHtml(t('home.browserFlasher'))}</a>
             </div>
-            <div class="hero-tags" aria-label="Eigenschaften">
-              <span class="hero-tag">${icon('code')} Open Source</span>
-              <span class="hero-tag">${icon('chip')} ESP32 / ESP32-S3</span>
-              <span class="hero-tag">${icon('check')} Bambuddy-ready</span>
-              <span class="hero-tag">${icon('bolt')} GitHub OTA</span>
+            <div class="hero-tags" aria-label="Features">
+              <span class="hero-tag">${icon('code')} ${escapeHtml(tags[0])}</span>
+              <span class="hero-tag">${icon('chip')} ${escapeHtml(tags[1])}</span>
+              <span class="hero-tag">${icon('check')} ${escapeHtml(tags[2])}</span>
+              <span class="hero-tag">${icon('bolt')} ${escapeHtml(tags[3])}</span>
             </div>
           </div>
 
           <div class="hero-stage" aria-hidden="true">
             <div class="stage-badge">
               <img src="assets/logo/bambutagger.png" alt="">
-              <span><strong>BambuTagger</strong><small>Produkte &amp; Flasher</small></span>
+              <span><strong>BambuTagger</strong><small>${escapeHtml(t('home.stageBadge'))}</small></span>
             </div>
             <figure class="stage-card stage-a">
               <img src="assets/screenshots/console/overview.png" alt="">
@@ -148,47 +246,34 @@
           </div>
         </section>
 
-        <section class="proof-strip" aria-label="Zahlen & Fakten">
-          <div class="proof-tile">
-            <span class="proof-value">${PRODUCTS.length}</span>
-            <span class="proof-label">Projekte</span>
-            <span class="proof-sub">Vom Touchdisplay bis zur Server-Portierung</span>
-          </div>
-          <div class="proof-tile">
-            <span class="proof-value">${stats.pdfs}</span>
-            <span class="proof-label">PDF-Dokumente</span>
-            <span class="proof-sub">Auf Deutsch &amp; Englisch, direkt auf GitHub</span>
-          </div>
-          <div class="proof-tile">
-            <span class="proof-value">${stats.flashable}</span>
-            <span class="proof-label">Browser-Flasher</span>
-            <span class="proof-sub">Firmware per USB direkt im Browser schreiben</span>
-          </div>
-          <div class="proof-tile">
-            <span class="proof-value">${stats.variants}</span>
-            <span class="proof-label">Firmware-Varianten</span>
-            <span class="proof-sub">Passend für Board, Display und Hardware</span>
-          </div>
+        <section class="proof-strip" aria-label="Facts">
+          ${proof.map((item, index) => `
+            <div class="proof-tile">
+              <span class="proof-value">${proofValues[index]}</span>
+              <span class="proof-label">${escapeHtml(item.label)}</span>
+              <span class="proof-sub">${escapeHtml(item.sub)}</span>
+            </div>
+          `).join('')}
         </section>
 
         <section class="section" id="produkte" aria-labelledby="productsTitle">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Produkte</span>
-              <h2 class="section-title" id="productsTitle">Alle BambuTagger-Projekte</h2>
-              <p class="section-lead">Jedes Projekt mit eigener Produktseite, Screenshots, technischen Daten, PDF-Dokumentation und – wo verfügbar – einem Browser-Flasher für die passende Hardware.</p>
+              <span class="eyebrow">${escapeHtml(t('home.productsEyebrow'))}</span>
+              <h2 class="section-title" id="productsTitle">${escapeHtml(t('home.productsTitle'))}</h2>
+              <p class="section-lead">${escapeHtml(t('home.productsLead'))}</p>
             </div>
           </div>
 
           <div class="catalog-toolbar">
             <div class="search-box">
               ${icon('search')}
-              <input id="productSearch" type="search" placeholder="Produkte durchsuchen …" aria-label="Produkte durchsuchen" autocomplete="off">
+              <input id="productSearch" type="search" placeholder="${escapeHtml(t('home.searchPlaceholder'))}" aria-label="${escapeHtml(t('home.searchAria'))}" autocomplete="off">
             </div>
-            <div class="filter-pills" id="filterPills" role="group" aria-label="Kategorien">
-              ${CATEGORIES.map((cat) => {
-                const count = cat.key === 'all' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === cat.key).length;
-                return `<button class="filter-pill${catalogState.filter === cat.key ? ' is-active' : ''}" type="button" data-filter="${cat.key}">${cat.label} <span aria-hidden="true">· ${count}</span></button>`;
+            <div class="filter-pills" id="filterPills" role="group" aria-label="${escapeHtml(t('home.filterAria'))}">
+              ${CATEGORY_KEYS.map((key) => {
+                const count = key === 'all' ? PRODUCTS.length : PRODUCTS.filter((p) => p.category === key).length;
+                return `<button class="filter-pill${catalogState.filter === key ? ' is-active' : ''}" type="button" data-filter="${key}">${escapeHtml(categoryLabel(key))} <span aria-hidden="true">· ${count}</span></button>`;
               }).join('')}
             </div>
           </div>
@@ -199,31 +284,23 @@
         <section class="section" id="flasher" aria-labelledby="flasherTitle">
           <div class="flasher-banner">
             <div class="flasher-copy">
-              <span class="eyebrow">Browser-Flasher</span>
-              <h2 id="flasherTitle">Firmware direkt im Browser flashen</h2>
-              <p>Kein esptool, kein PlatformIO: Schließe dein Board per USB an und schreibe die Firmware mit Chrome oder Edge direkt aus dieser Seite. Die Firmware wird lokal von dieser Website geladen, der Flashvorgang läuft sicher über Web Serial.</p>
+              <span class="eyebrow">${escapeHtml(t('home.flasherEyebrow'))}</span>
+              <h2 id="flasherTitle">${escapeHtml(t('home.flasherTitle'))}</h2>
+              <p>${escapeHtml(t('home.flasherText'))}</p>
               <div class="hero-actions">
-                <a class="btn btn-primary" href="#/produkte">Flashbare Produkte ansehen ${icon('arrow')}</a>
-                <a class="btn btn-ghost" href="https://github.com/VID-PRO" target="_blank" rel="noopener">${icon('github')} Alle Repositories</a>
+                <a class="btn btn-primary" href="#/produkte">${escapeHtml(t('home.flasherProducts'))} ${icon('arrow')}</a>
+                <a class="btn btn-ghost" href="https://github.com/VID-PRO" target="_blank" rel="noopener">${icon('github')} ${escapeHtml(t('home.allRepos'))}</a>
               </div>
-              <span class="browser-note">${icon('browser')} Funktioniert in Google Chrome und Microsoft Edge · HTTPS oder localhost erforderlich</span>
+              <span class="browser-note">${icon('browser')} ${escapeHtml(t('home.browserNote'))}</span>
             </div>
             <div class="flasher-steps">
-              <div class="step-card">
-                <span class="step-num">1</span>
-                <h3>Produkt wählen</h3>
-                <p>Öffne die Produktseite und wähle dort die Hardware-Variante passend zu deinem Board.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-num">2</span>
-                <h3>USB verbinden</h3>
-                <p>Schließe das Board per USB-C an den Computer an und öffne die Produktseite in Chrome oder Edge.</p>
-              </div>
-              <div class="step-card">
-                <span class="step-num">3</span>
-                <h3>Port wählen &amp; flashen</h3>
-                <p>Klicke auf „Verbinden &amp; flashen“, wähle den seriellen Port und warte, bis das Gerät neu startet.</p>
-              </div>
+              ${steps.map((step, index) => `
+                <div class="step-card">
+                  <span class="step-num">${index + 1}</span>
+                  <h3>${escapeHtml(step.title)}</h3>
+                  <p>${escapeHtml(step.text)}</p>
+                </div>
+              `).join('')}
             </div>
           </div>
         </section>
@@ -266,15 +343,17 @@
 
   function matchesQuery(product, query) {
     if (!query) return true;
+    const chips = productText(product, 'chips') || [];
+    const specs = productText(product, 'specs') || [];
     const haystack = [
       product.name,
       product.fullName,
-      product.tagline,
-      product.short,
-      product.description,
-      product.categoryLabel,
-      product.chips.join(' '),
-      product.specs.map((row) => row.join(' ')).join(' ')
+      productText(product, 'tagline'),
+      productText(product, 'short'),
+      productText(product, 'description'),
+      categoryLabel(product.category),
+      chips.join(' '),
+      specs.map((row) => row.join(' ')).join(' ')
     ].join(' ').toLowerCase();
     return query.toLowerCase().split(/\s+/).filter(Boolean).every((part) => haystack.includes(part));
   }
@@ -287,7 +366,7 @@
       return matchesQuery(p, catalogState.query.trim());
     });
     if (!visible.length) {
-      grid.innerHTML = `<div class="empty-state"><strong>Keine Produkte gefunden</strong>Probiere einen anderen Suchbegriff oder setze den Kategorie-Filter zurück.</div>`;
+      grid.innerHTML = `<div class="empty-state"><strong>${escapeHtml(t('home.emptyTitle'))}</strong>${escapeHtml(t('home.emptyText'))}</div>`;
       return;
     }
     grid.innerHTML = visible.map(renderProductCard).join('');
@@ -295,15 +374,17 @@
 
   function renderProductCard(product) {
     const firstPdf = product.pdfs[0];
+    const gallery = productGallery(product);
+    const chips = productText(product, 'chips') || [];
     const flashBadge = product.firmware.length
-      ? `<span class="badge badge-flash">${icon('bolt')} Web-Flash</span>`
-      : `<span class="badge badge-neutral">Kein Release</span>`;
+      ? `<span class="badge badge-flash">${icon('bolt')} ${escapeHtml(t('common.webFlash'))}</span>`
+      : `<span class="badge badge-neutral">${escapeHtml(t('common.noRelease'))}</span>`;
     return `
       <article class="product-card">
-        <a class="card-media" href="#/produkt/${product.slug}" aria-label="${escapeHtml(product.name)} öffnen">
-          <img loading="lazy" src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)}: ${escapeHtml(product.tagline)}">
+        <a class="card-media" href="#/produkt/${product.slug}" aria-label="${escapeHtml(product.name)} ${escapeHtml(t('common.open'))}">
+          <img loading="lazy" src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)}: ${escapeHtml(productText(product, 'tagline'))}">
           <span class="media-badges">
-            <span class="badge badge-neutral">${escapeHtml(product.categoryLabel)}</span>
+            <span class="badge badge-neutral">${escapeHtml(categoryLabel(product.category))}</span>
             ${flashBadge}
           </span>
         </a>
@@ -313,15 +394,15 @@
             <span>${escapeHtml(product.version)}</span>
           </div>
           <h3 class="card-title"><a href="#/produkt/${product.slug}">${escapeHtml(product.name)}</a></h3>
-          <p class="card-tagline">${escapeHtml(product.tagline)}</p>
-          <p class="card-desc">${escapeHtml(product.short)}</p>
+          <p class="card-tagline">${escapeHtml(productText(product, 'tagline'))}</p>
+          <p class="card-desc">${escapeHtml(productText(product, 'short'))}</p>
           <div class="chip-row">
-            ${product.chips.slice(0, 4).map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join('')}
+            ${chips.slice(0, 4).map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join('')}
           </div>
           <div class="card-actions">
-            <a class="btn btn-primary btn-sm" href="#/produkt/${product.slug}">Details ${icon('arrow')}</a>
-            <a class="icon-btn" href="${repoUrl(product)}" target="_blank" rel="noopener" title="GitHub-Repository" aria-label="GitHub-Repository von ${escapeHtml(product.fullName)}">${icon('github')}</a>
-            <a class="icon-btn" href="${pdfUrl(product, firstPdf[1])}" target="_blank" rel="noopener" title="PDF-Dokumentation (${escapeHtml(firstPdf[0])})" aria-label="PDF-Dokumentation von ${escapeHtml(product.fullName)}">${icon('pdf')}</a>
+            <a class="btn btn-primary btn-sm" href="#/produkt/${product.slug}">${escapeHtml(t('common.details'))} ${icon('arrow')}</a>
+            <a class="icon-btn" href="${repoUrl(product)}" target="_blank" rel="noopener" title="${escapeHtml(t('common.githubTitle'))}" aria-label="${escapeHtml(t('common.githubRepo'))} ${escapeHtml(product.fullName)}">${icon('github')}</a>
+            <a class="icon-btn" href="${pdfUrl(product, firstPdf[1])}" target="_blank" rel="noopener" title="${escapeHtml(t('common.pdfTitle'))} (${escapeHtml(pdfLanguageLabel(firstPdf[0]))})" aria-label="${escapeHtml(t('common.pdfDocumentation'))} ${escapeHtml(product.fullName)}">${icon('pdf')}</a>
           </div>
         </div>
       </article>
@@ -338,47 +419,52 @@
       return;
     }
     document.title = `${product.name} – BambuTagger`;
-    const pdfButtons = product.pdfs.map(([lang, file]) =>
-      `<a class="btn btn-ghost" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">${icon('pdf')} PDF ${escapeHtml(lang)}</a>`
+    const gallery = productGallery(product);
+    const chips = productText(product, 'chips') || [];
+    const highlights = productText(product, 'highlights') || [];
+    const specs = productText(product, 'specs') || [];
+    const pdfButtons = product.pdfs.map(([code, file]) =>
+      `<a class="btn btn-ghost" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">${icon('pdf')} PDF ${escapeHtml(pdfLanguageLabel(code))}</a>`
     ).join('');
+    const galleryAriaLabel = escapeHtml(gallery[0] ? gallery[0].caption : product.name);
 
     main.innerHTML = `
       <div class="page-enter">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
-          <a href="#/">Start</a>${icon('chevron')}
-          <a href="#/produkte">Produkte</a>${icon('chevron')}
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#/">${escapeHtml(t('product.breadcrumbHome'))}</a>${icon('chevron')}
+          <a href="#/produkte">${escapeHtml(t('product.breadcrumbProducts'))}</a>${icon('chevron')}
           <span aria-current="page">${escapeHtml(product.name)}</span>
         </nav>
 
         <section class="detail-hero" aria-labelledby="productTitle">
           <div class="detail-copy">
             <div class="detail-badges">
-              <span class="badge badge-accent">${escapeHtml(product.categoryLabel)}</span>
-              ${product.firmware.length ? `<span class="badge badge-flash">${icon('bolt')} Web-Flash</span>` : ''}
+              <span class="badge badge-accent">${escapeHtml(categoryLabel(product.category))}</span>
+              ${product.firmware.length ? `<span class="badge badge-flash">${icon('bolt')} ${escapeHtml(t('common.webFlash'))}</span>` : ''}
               <span class="badge badge-neutral">${escapeHtml(product.version)}</span>
               <span class="badge badge-neutral">${escapeHtml(product.license)}</span>
             </div>
             <h1 class="detail-title" id="productTitle">${escapeHtml(product.name)}</h1>
             <div class="detail-fullname">${escapeHtml(product.fullName)}</div>
-            <p class="detail-lead">${escapeHtml(product.tagline)}</p>
-            <p class="detail-desc">${escapeHtml(product.description)}</p>
+            <p class="detail-lead">${escapeHtml(productText(product, 'tagline'))}</p>
+            <p class="detail-desc">${escapeHtml(productText(product, 'description'))}</p>
             <div class="chip-row">
-              ${product.chips.map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join('')}
+              ${chips.map((chip) => `<span class="chip">${escapeHtml(chip)}</span>`).join('')}
             </div>
             <div class="detail-actions">
-              ${product.firmware.length ? `<button class="btn btn-primary" type="button" data-scroll-to="flash-panel">${icon('bolt')} Im Browser flashen</button>` : ''}
-              <a class="btn btn-secondary" href="${repoUrl(product)}" target="_blank" rel="noopener">${icon('github')} GitHub-Repository</a>
+              ${product.firmware.length ? `<button class="btn btn-primary" type="button" data-scroll-to="flash-panel">${icon('bolt')} ${escapeHtml(t('common.browserFlash'))}</button>` : ''}
+              <a class="btn btn-secondary" href="${repoUrl(product)}" target="_blank" rel="noopener">${icon('github')} ${escapeHtml(t('common.githubRepo'))}</a>
               ${pdfButtons}
             </div>
           </div>
 
           <div class="detail-visual">
             <div class="screenshot-frame">
-              <img src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)} – ${escapeHtml(product.tagline)}">
+              <img src="${escapeHtml(product.hero)}" alt="${galleryAriaLabel}">
             </div>
             <div class="frame-caption">
-              <span><strong>${escapeHtml(product.fullName)}</strong> · Screenshot</span>
-              <span>${escapeHtml(product.chips[0] || '')} · ${escapeHtml(product.version)}</span>
+              <span><strong>${escapeHtml(product.fullName)}</strong> · ${escapeHtml(t('common.screenshot'))}</span>
+              <span>${escapeHtml(chips[0] || '')} · ${escapeHtml(product.version)}</span>
             </div>
           </div>
         </section>
@@ -387,23 +473,23 @@
           <div class="panel">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Highlights</span>
-                <h2 class="panel-title">Was das Projekt kann</h2>
+                <span class="eyebrow">${escapeHtml(t('product.highlightsEyebrow'))}</span>
+                <h2 class="panel-title">${escapeHtml(t('product.highlightsTitle'))}</h2>
               </div>
             </div>
             <ul class="highlights-list">
-              ${product.highlights.map((item) => `<li><span class="check">${icon('check')}</span><span>${escapeHtml(item)}</span></li>`).join('')}
+              ${highlights.map((item) => `<li><span class="check">${icon('check')}</span><span>${escapeHtml(item)}</span></li>`).join('')}
             </ul>
           </div>
           <div class="panel">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Technik</span>
-                <h2 class="panel-title">Technische Daten</h2>
+                <span class="eyebrow">${escapeHtml(t('product.techEyebrow'))}</span>
+                <h2 class="panel-title">${escapeHtml(t('product.techTitle'))}</h2>
               </div>
             </div>
             <div class="spec-list">
-              ${product.specs.map(([key, value]) => `<div class="spec-row"><span class="k">${escapeHtml(key)}</span><span class="v">${escapeHtml(value)}</span></div>`).join('')}
+              ${specs.map(([key, value]) => `<div class="spec-row"><span class="k">${escapeHtml(key)}</span><span class="v">${escapeHtml(value)}</span></div>`).join('')}
             </div>
           </div>
         </section>
@@ -411,16 +497,16 @@
         <section class="section" id="galerie" aria-labelledby="galleryTitle">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Einblicke</span>
-              <h2 class="section-title" id="galleryTitle">Screenshots &amp; Hardware</h2>
-              <p class="section-lead">${product.gallery.length} Aufnahmen aus Web-UI, Display und Hardware. Klicke ein Bild an, um es groß anzuzeigen.</p>
+              <span class="eyebrow">${escapeHtml(t('product.galleryEyebrow'))}</span>
+              <h2 class="section-title" id="galleryTitle">${escapeHtml(t('product.galleryTitle'))}</h2>
+              <p class="section-lead">${escapeHtml(t('product.galleryLead', { count: gallery.length }))}</p>
             </div>
           </div>
           <div class="gallery-grid" id="galleryGrid">
-            ${product.gallery.map(([src, caption], index) => `
-              <button class="gallery-item" type="button" data-gallery-index="${index}" aria-label="${escapeHtml(caption)} – Bild ${index + 1} von ${product.gallery.length}">
-                <span class="thumb"><img loading="lazy" src="${escapeHtml(src)}" alt="${escapeHtml(caption)}"></span>
-                <span class="gallery-caption">${escapeHtml(caption)}</span>
+            ${gallery.map((item, index) => `
+              <button class="gallery-item" type="button" data-gallery-index="${index}" aria-label="${escapeHtml(t('product.galleryAria', { caption: item.caption, index: index + 1, count: gallery.length }))}">
+                <span class="thumb"><img loading="lazy" src="${escapeHtml(item.src)}" alt="${escapeHtml(item.caption)}"></span>
+                <span class="gallery-caption">${escapeHtml(item.caption)}</span>
               </button>
             `).join('')}
           </div>
@@ -431,8 +517,8 @@
         <section class="section" aria-labelledby="relatedTitle">
           <div class="section-head">
             <div>
-              <span class="eyebrow">Weiter entdecken</span>
-              <h2 class="section-title" id="relatedTitle">Weitere BambuTagger-Projekte</h2>
+              <span class="eyebrow">${escapeHtml(t('product.relatedEyebrow'))}</span>
+              <h2 class="section-title" id="relatedTitle">${escapeHtml(t('product.relatedTitle'))}</h2>
             </div>
           </div>
           <div class="related-grid">
@@ -441,8 +527,8 @@
                 <img loading="lazy" src="${escapeHtml(item.hero)}" alt="">
                 <span class="rc-copy">
                   <strong>${escapeHtml(item.name)}</strong>
-                  <small>${escapeHtml(item.tagline)}</small>
-                  <span>${escapeHtml(item.short)}</span>
+                  <small>${escapeHtml(productText(item, 'tagline'))}</small>
+                  <span>${escapeHtml(productText(item, 'short'))}</span>
                 </span>
               </a>
             `).join('')}
@@ -462,29 +548,31 @@
   }
 
   function renderFlasherSection(product) {
+    const flashNote = productText(product, 'flashNote');
+    const variantsLabel = (count) => `${count} ${count === 1 ? t('common.variantOne') : t('common.variantMany')}`;
     if (!product.firmware.length) {
       return `
         <section class="flash-card no-release" id="flash-panel" aria-labelledby="flashTitle">
           <div class="flash-header">
             <div>
-              <span class="eyebrow">Browser-Flasher</span>
-              <h2 class="flash-title" id="flashTitle">Noch kein Firmware-Release</h2>
-              <p class="flash-text">${escapeHtml(product.flashNote)}</p>
+              <span class="eyebrow">${escapeHtml(t('flasher.eyebrow'))}</span>
+              <h2 class="flash-title" id="flashTitle">${escapeHtml(t('common.noFirmwareTitle'))}</h2>
+              <p class="flash-text">${escapeHtml(flashNote)}</p>
             </div>
             <div class="flash-meta-pills">
               <span class="badge badge-neutral">${escapeHtml(product.version)}</span>
-              <span class="badge badge-neutral">Quellcode</span>
+              <span class="badge badge-neutral">${escapeHtml(t('common.code'))}</span>
             </div>
           </div>
           <div class="download-row">
-            <a class="btn btn-secondary" href="${repoUrl(product)}#readme" target="_blank" rel="noopener">${icon('book')} README &amp; Simulator</a>
-            <a class="btn btn-ghost" href="${releasesUrl(product)}" target="_blank" rel="noopener">${icon('external')} Releases auf GitHub</a>
+            <a class="btn btn-secondary" href="${repoUrl(product)}#readme" target="_blank" rel="noopener">${icon('book')} ${escapeHtml(t('common.readmeSimulator'))}</a>
+            <a class="btn btn-ghost" href="${releasesUrl(product)}" target="_blank" rel="noopener">${icon('external')} ${escapeHtml(t('common.releasesOnGithub'))}</a>
           </div>
           <div class="flash-docs">
-            ${product.pdfs.map(([lang, file]) => `
+            ${product.pdfs.map(([code, file]) => `
               <a class="doc-link" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">
                 <span class="doc-icon">${icon('pdf')}</span>
-                <span><strong>${escapeHtml(product.fullName)}.pdf</strong><small>PDF-Dokumentation · ${escapeHtml(lang)}</small></span>
+                <span><strong>${escapeHtml(file)}</strong><small>${escapeHtml(t('common.pdfDocLanguage', { lang: pdfLanguageLabel(code) }))}</small></span>
               </a>
             `).join('')}
           </div>
@@ -504,13 +592,13 @@
       selectHtml = `
         <div class="select-grid">
           <div class="select-field">
-            <label for="flashBoard">Board</label>
+            <label for="flashBoard">${escapeHtml(t('flasher.boardLabel'))}</label>
             <select id="flashBoard">
               ${boards.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(BOARD_LABELS[b] || b)}</option>`).join('')}
             </select>
           </div>
           <div class="select-field">
-            <label for="flashOutput">Etikettendrucker</label>
+            <label for="flashOutput">${escapeHtml(t('flasher.outputLabel'))}</label>
             <select id="flashOutput">
               ${outputs.map((o) => `<option value="${escapeHtml(o)}">${escapeHtml(OUTPUT_LABELS[o] || o)}</option>`).join('')}
             </select>
@@ -520,7 +608,7 @@
     } else if (variants.length > 1) {
       selectHtml = `
         <div class="select-field">
-          <label for="flashVariant">Hardware-Variante</label>
+          <label for="flashVariant">${escapeHtml(t('flasher.variantLabel'))}</label>
           <select id="flashVariant">
             ${variants.map((v) => `<option value="${escapeHtml(v.key)}">${escapeHtml(v.label)}</option>`).join('')}
           </select>
@@ -531,9 +619,9 @@
     const variantBlocks = variants.map((variant, index) => `
       <div class="variant-flash${index === 0 ? ' is-active' : ''}" data-flash-key="${escapeHtml(variant.key)}">
         <esp-web-install-button manifest="${escapeHtml(variant.manifest)}">
-          <button slot="activate" class="btn btn-primary btn-lg" type="button">${icon('bolt')} Verbinden &amp; flashen</button>
-          <span slot="unsupported" class="flash-fallback">Dein Browser unterstützt Web Serial nicht. Nutze Google Chrome oder Microsoft Edge auf einem Desktop-PC.</span>
-          <span slot="not-allowed" class="flash-fallback">Der Browser-Flasher benötigt eine sichere Verbindung (HTTPS oder localhost). Öffne diese Seite über GitHub Pages oder lokal.</span>
+          <button slot="activate" class="btn btn-primary btn-lg" type="button">${icon('bolt')} ${escapeHtml(t('flasher.connectFlash'))}</button>
+          <span slot="unsupported" class="flash-fallback">${escapeHtml(t('flasher.unsupported'))}</span>
+          <span slot="not-allowed" class="flash-fallback">${escapeHtml(t('flasher.notAllowed'))}</span>
         </esp-web-install-button>
       </div>
     `).join('');
@@ -542,13 +630,13 @@
       <section class="flash-card" id="flash-panel" aria-labelledby="flashTitle">
         <div class="flash-header">
           <div>
-            <span class="eyebrow">Browser-Flasher</span>
-            <h2 class="flash-title" id="flashTitle">Direkt im Browser flashen</h2>
-            <p class="flash-text">Schließe das Board per USB an und schreibe die Firmware mit Chrome oder Edge direkt aus dieser Seite – ganz ohne esptool oder PlatformIO. Die Firmware wird lokal von dieser Website geladen.</p>
+            <span class="eyebrow">${escapeHtml(t('flasher.eyebrow'))}</span>
+            <h2 class="flash-title" id="flashTitle">${escapeHtml(t('flasher.title'))}</h2>
+            <p class="flash-text">${escapeHtml(t('flasher.text'))}</p>
             <div class="flash-meta-pills">
-              <span class="badge badge-accent">${icon('bolt')} Web Serial</span>
+              <span class="badge badge-accent">${icon('bolt')} ${escapeHtml(t('common.webSerial'))}</span>
               <span class="badge badge-neutral">v${escapeHtml(first.version)}</span>
-              <span class="badge badge-neutral">${variants.length} Variante${variants.length === 1 ? '' : 'n'}</span>
+              <span class="badge badge-neutral">${escapeHtml(variantsLabel(variants.length))}</span>
             </div>
           </div>
         </div>
@@ -558,23 +646,23 @@
             ${selectHtml}
             <div class="flash-variant-info" id="flashVariantInfo"></div>
             <div class="download-row">
-              <a class="btn btn-secondary btn-sm" id="flashDownload" href="${escapeHtml(first.file)}" download>${icon('download')} Firmware .bin herunterladen</a>
-              <a class="btn btn-ghost btn-sm" href="${releasesUrl(product)}" target="_blank" rel="noopener">${icon('external')} Alle Releases</a>
+              <a class="btn btn-secondary btn-sm" id="flashDownload" href="${escapeHtml(first.file)}" download>${icon('download')} ${escapeHtml(t('common.firmwareDownload'))}</a>
+              <a class="btn btn-ghost btn-sm" href="${releasesUrl(product)}" target="_blank" rel="noopener">${icon('external')} ${escapeHtml(t('common.allReleases'))}</a>
             </div>
-            <p class="flash-note"><strong>Hinweis:</strong> ${escapeHtml(product.flashNote)} Beim Flashen wird der bisherige Speicher des Geräts überschrieben.</p>
+            <p class="flash-note"><strong>${escapeHtml(t('flasher.notePrefix'))}</strong> ${escapeHtml(flashNote)} ${escapeHtml(t('flasher.noteSuffix'))}</p>
           </div>
 
           <div class="flash-action-box">
             ${variantBlocks}
-            <p class="flash-note"><strong>So geht's:</strong> Board per USB verbinden, auf „Verbinden &amp; flashen“ klicken, im Browser den passenden seriellen Port auswählen und warten, bis der Vorgang abgeschlossen ist. Danach startet das Gerät automatisch neu.</p>
+            <p class="flash-note"><strong>${escapeHtml(t('flasher.howPrefix'))}</strong> ${escapeHtml(t('flasher.howText'))}</p>
           </div>
         </div>
 
         <div class="flash-docs">
-          ${product.pdfs.map(([lang, file]) => `
+          ${product.pdfs.map(([code, file]) => `
             <a class="doc-link" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">
               <span class="doc-icon">${icon('pdf')}</span>
-              <span><strong>${escapeHtml(file)}</strong><small>PDF-Dokumentation · ${escapeHtml(lang)}</small></span>
+              <span><strong>${escapeHtml(file)}</strong><small>${escapeHtml(t('common.pdfDocLanguage', { lang: pdfLanguageLabel(code) }))}</small></span>
             </a>
           `).join('')}
         </div>
@@ -591,12 +679,13 @@
       });
     }
 
+    const gallery = productGallery(product);
     const grid = $('#galleryGrid');
     if (grid) {
       grid.addEventListener('click', (event) => {
         const item = event.target.closest('[data-gallery-index]');
         if (!item) return;
-        openLightbox(product.gallery, Number(item.dataset.galleryIndex), item);
+        openLightbox(gallery, Number(item.dataset.galleryIndex), item);
       });
     }
 
@@ -632,7 +721,7 @@
         info.innerHTML = `
           <span class="chip">${escapeHtml(variant.label)}</span>
           <span class="chip">${escapeHtml(variant.chip)}</span>
-          <span>Firmware <strong>v${escapeHtml(variant.version)}</strong></span>
+          <span>${escapeHtml(t('common.firmwareVersion'))} <strong>v${escapeHtml(variant.version)}</strong></span>
         `;
       }
       if (download) {
@@ -648,14 +737,14 @@
   }
 
   function renderNotFound() {
-    document.title = 'Produkt nicht gefunden – BambuTagger';
+    document.title = t('product.notFoundTitle');
     main.innerHTML = `
       <div class="page-enter" style="padding:70px 0">
         <div class="empty-state">
-          <strong>Produkt nicht gefunden</strong>
-          Dieses BambuTagger-Projekt gibt es nicht oder der Link ist veraltet.
+          <strong>${escapeHtml(t('product.notFoundHeading'))}</strong>
+          ${escapeHtml(t('product.notFoundText'))}
           <div class="hero-actions" style="justify-content:center;margin-top:18px">
-            <a class="btn btn-primary" href="#/produkte">Alle Produkte ansehen</a>
+            <a class="btn btn-primary" href="#/produkte">${escapeHtml(t('product.notFoundButton'))}</a>
           </div>
         </div>
       </div>
@@ -668,26 +757,29 @@
    * ------------------------------------------------------------------- */
   function renderLegal(section) {
     const isDisclaimer = section === 'haftungsausschluss';
-    document.title = `${isDisclaimer ? 'Haftungsausschluss' : 'Impressum'} – BambuTagger`;
+    const breadcrumbTitle = isDisclaimer ? t('footer.disclaimer') : t('footer.imprint');
+    const sections = t('legal.sections') || [];
+    const translationNote = t('legal.translationNote');
+    document.title = `${breadcrumbTitle} – BambuTagger`;
     main.innerHTML = `
       <div class="page-enter legal-page">
-        <nav class="breadcrumb" aria-label="Brotkrumen">
-          <a href="#/">Start</a>${icon('chevron')}
-          <span aria-current="page">${isDisclaimer ? 'Haftungsausschluss' : 'Impressum'}</span>
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="#/">${escapeHtml(t('product.breadcrumbHome'))}</a>${icon('chevron')}
+          <span aria-current="page">${escapeHtml(breadcrumbTitle)}</span>
         </nav>
 
         <header class="legal-hero">
-          <span class="eyebrow">Rechtliches</span>
-          <h1 class="detail-title">Impressum &amp; Haftungsausschluss</h1>
-          <p class="detail-desc">Anbieterkennzeichnung und rechtliche Hinweise für das unabhängige Community-Projekt BambuTagger.</p>
+          <span class="eyebrow">${escapeHtml(t('legal.eyebrow'))}</span>
+          <h1 class="detail-title">${escapeHtml(t('legal.title'))}</h1>
+          <p class="detail-desc">${escapeHtml(t('legal.lead'))}</p>
         </header>
 
         <div class="legal-grid">
           <section class="panel legal-card" id="impressum" aria-labelledby="impressumTitle">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Angaben gemäß § 5 DDG</span>
-                <h2 class="panel-title" id="impressumTitle">Impressum</h2>
+                <span class="eyebrow">${escapeHtml(t('legal.imprintEyebrow'))}</span>
+                <h2 class="panel-title" id="impressumTitle">${escapeHtml(t('legal.imprintTitle'))}</h2>
               </div>
             </div>
             <div class="legal-address">
@@ -695,43 +787,30 @@
               Björn Blöhdorn<br>
               Noordiek 11<br>
               24248 Mönkeberg<br>
-              Deutschland
+              ${escapeHtml(t('legal.country'))}
             </div>
             <div class="legal-contact">
-              <span>E-Mail: <a href="mailto:info@banbutagger.de">info@banbutagger.de</a></span>
-              <span>Telefon: <a href="tel:+4943116072888">(0431) 16072888</a></span>
+              <span>${escapeHtml(t('legal.email'))}: <a href="mailto:info@banbutagger.de">info@banbutagger.de</a></span>
+              <span>${escapeHtml(t('legal.phone'))}: <a href="tel:+4943116072888">(0431) 16072888</a></span>
             </div>
-            <p class="legal-responsible">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Björn Blöhdorn, Noordiek 11, 24248 Mönkeberg.</p>
+            <p class="legal-responsible">${escapeHtml(t('legal.responsible'))}</p>
+            ${translationNote ? `<p class="legal-responsible">${escapeHtml(translationNote)}</p>` : ''}
           </section>
 
           <section class="panel legal-card" id="haftungsausschluss" aria-labelledby="disclaimerTitle">
             <div class="panel-head">
               <div>
-                <span class="eyebrow">Rechtliche Hinweise</span>
-                <h2 class="panel-title" id="disclaimerTitle">Haftungsausschluss</h2>
+                <span class="eyebrow">${escapeHtml(t('legal.disclaimerEyebrow'))}</span>
+                <h2 class="panel-title" id="disclaimerTitle">${escapeHtml(t('legal.disclaimerTitle'))}</h2>
               </div>
             </div>
             <div class="legal-prose">
-              <div>
-                <h3>Haftung für Inhalte</h3>
-                <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen werden wir diese Inhalte unverzüglich entfernen.</p>
-              </div>
-              <div>
-                <h3>Haftung für Links</h3>
-                <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren dabei nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links unverzüglich entfernen.</p>
-              </div>
-              <div>
-                <h3>Urheberrecht</h3>
-                <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte unverzüglich entfernen.</p>
-              </div>
-              <div>
-                <h3>Software, Firmware und Anleitungen</h3>
-                <p>Die auf dieser Website vorgestellten Projekte, Software- und Firmware-Versionen, Flash-Dateien und Anleitungen werden ohne Gewähr für Funktion, Stabilität oder Eignung für einen bestimmten Zweck bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr. Insbesondere für Schäden an Geräten, Druckern, Hardware, Speichermedien, Daten oder daraus resultierende Folge- und Vermögensschäden wird – soweit gesetzlich zulässig – keine Haftung übernommen. Vor dem Flashen oder Installieren sollte stets geprüft werden, ob die Firmware zur vorhandenen Hardware passt.</p>
-              </div>
-              <div>
-                <h3>Unabhängigkeit und Marken Dritter</h3>
-                <p>BambuTagger ist ein unabhängiges Community-Projekt und steht in keiner Verbindung zu Bambu Lab, Bambuddy oder den Herstellern genannter Hardware. Genannte Marken, Produktnamen, Logos und Screenshots Dritter sind Eigentum der jeweiligen Rechteinhaber und werden ausschließlich zur Beschreibung und Zuordnung der Projekte verwendet.</p>
-              </div>
+              ${sections.map((item) => `
+                <div>
+                  <h3>${escapeHtml(item.title)}</h3>
+                  <p>${escapeHtml(item.text)}</p>
+                </div>
+              `).join('')}
             </div>
           </section>
         </div>
@@ -778,11 +857,11 @@
   function updateLightbox() {
     const items = lightboxState.items;
     if (!items.length) return;
-    const [src, caption] = items[lightboxState.index];
+    const item = items[lightboxState.index];
     const image = $('#lightboxImage');
-    image.src = src;
-    image.alt = caption || '';
-    $('#lightboxCaption').textContent = caption || '';
+    image.src = item.src;
+    image.alt = item.caption || '';
+    $('#lightboxCaption').textContent = item.caption || '';
     $('#lightboxCount').textContent = `${lightboxState.index + 1} / ${items.length}`;
     const showNav = items.length > 1;
     $('#lightboxPrev').hidden = !showNav;
@@ -813,7 +892,7 @@
     if (!nav || !toggle) return;
     nav.classList.remove('is-open');
     toggle.setAttribute('aria-expanded', 'false');
-    toggle.setAttribute('aria-label', 'Menü öffnen');
+    toggle.setAttribute('aria-label', t('nav.menuOpen'));
   }
 
   function initChrome() {
@@ -824,7 +903,7 @@
         const open = !nav.classList.contains('is-open');
         nav.classList.toggle('is-open', open);
         toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü öffnen');
+        toggle.setAttribute('aria-label', open ? t('nav.menuClose') : t('nav.menuOpen'));
       });
       nav.addEventListener('click', (event) => {
         if (event.target.closest('a')) closeMobileNav();
@@ -835,12 +914,21 @@
         closeMobileNav();
       });
     }
+    const langSwitch = $('#langSwitch');
+    if (langSwitch) {
+      langSwitch.addEventListener('click', (event) => {
+        const btn = event.target.closest('[data-lang]');
+        if (!btn) return;
+        changeLanguage(btn.dataset.lang);
+      });
+    }
     const onScroll = () => header.classList.toggle('is-scrolled', window.scrollY > 8);
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
 
   function init() {
+    applyStaticTranslations();
     initChrome();
     initLightbox();
     window.addEventListener('hashchange', handleRoute);

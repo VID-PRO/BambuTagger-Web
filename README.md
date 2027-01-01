@@ -10,6 +10,8 @@ Moderne Produktseite für alle BambuTagger-Projekte im Dark/Mint-Farbschema der 
 - Link zum GitHub-Repository und zu den GitHub-Releases jedes Projekts
 - Browser-Flasher auf Basis von [ESP Web Tools](https://esphome.github.io/esp-web-tools/) für alle Produkte mit veröffentlichter Firmware
 - Mehrere Firmware-Varianten pro Produkt (z. B. Board-/Druckerauswahl bei SpoolBuddy oder ESP32-S3/ESP32-C3 bei Status)
+- Sprachumschaltung Deutsch/Englisch (Oberfläche, Produkttexte, Screenshots-Beschreibungen, Flasher-Hinweise und Rechtstexte); die Auswahl wird im Browser gespeichert
+- Impressum und Haftungsausschluss unter `#/impressum` und `#/haftungsausschluss`
 - Responsive Layout für Desktop, Tablet und Smartphone
 
 ## Projektstruktur
