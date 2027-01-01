@@ -423,6 +423,9 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['English', 'BambuTagger-Status-en.pdf'],
       ['Deutsch', 'BambuTagger-Status-de.pdf']
     ],
+    models: [
+      { label: 'P2S Riser', file: 'BambuTagger-Status-P2S.3mf' },
+    ],
     firmware: [
       { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.4', manifest: 'firmware/status-esp32s3.json', file: 'firmware/status-esp32s3-1.0.4.bin' },
       { key: 'biqu', label: 'BIQU Panda Status (ESP32-C3)', chip: 'ESP32-C3', version: '1.0.4', manifest: 'firmware/status-biqu.json', file: 'firmware/status-biqu-1.0.4.bin' }
