@@ -79,12 +79,19 @@
     return product[field];
   }
 
+  function normalizeImagePath(src) {
+    return String(src || '').split('?')[0];
+  }
+
   function productGallery(product) {
     const translation = lang === 'en' ? EN_PRODUCTS[product.slug] : null;
-    return product.gallery.map(([src, caption], index) => ({
-      src,
-      caption: translation && translation.gallery && translation.gallery[index] ? translation.gallery[index] : caption
-    }));
+    const heroPath = normalizeImagePath(product.hero);
+    return product.gallery
+      .map(([src, caption], index) => ({
+        src,
+        caption: translation && translation.gallery && translation.gallery[index] ? translation.gallery[index] : caption
+      }))
+      .filter((item) => normalizeImagePath(item.src) !== heroPath);
   }
 
   function pdfLanguageLabel(code) {

@@ -458,8 +458,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', '5″ Touch', 'RC522', 'NFC', 'OTA'],
     version: 'v2.1.5',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/touch/display-read.png',
-    heroFit: 'contain',
+    hero: 'assets/screenshots/touch/mockup.png',
     gallery: [
       ['assets/screenshots/touch/overview.png', 'Web-UI · Übersicht mit Statusleiste und Schnellzugriffen'],
       ['assets/screenshots/touch/local-library.png', 'Web-UI · Lokale Bibliothek im FAT-Speicher'],
