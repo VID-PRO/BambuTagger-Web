@@ -93,6 +93,11 @@
     return code;
   }
 
+  function pdfForLanguage(product) {
+    const wanted = lang === 'en' ? 'English' : 'Deutsch';
+    return product.pdfs.find(([code]) => code === wanted) || product.pdfs[0];
+  }
+
   const ICONS = {
     arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -373,7 +378,7 @@
   }
 
   function renderProductCard(product) {
-    const firstPdf = product.pdfs[0];
+    const firstPdf = pdfForLanguage(product);
     const gallery = productGallery(product);
     const chips = productText(product, 'chips') || [];
     const flashBadge = product.firmware.length
