@@ -162,7 +162,7 @@ window.BAMBUTAGGER_I18N = {
     nav: {
       home: 'Home',
       products: 'Products',
-      flasher: 'Browser flasher',
+      flasher: 'Browser-Flasher',
       menuOpen: 'Open menu',
       menuClose: 'Close menu',
       language: 'Switch language'
