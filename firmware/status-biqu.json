@@ -1,5 +1,5 @@
 {
-  "name": "BIQU Panda Status (ESP32-C3)",
+  "name": "Status · BIQU Panda Status (ESP32-C3)",
   "version": "1.0.4",
   "new_install_prompt_erase": true,
   "builds": [

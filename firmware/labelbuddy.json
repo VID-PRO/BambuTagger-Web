@@ -1,5 +1,5 @@
 {
-  "name": "M5Stack Atom Lite (ESP32-PICO-D4)",
+  "name": "LabelBuddy · M5Stack Atom Lite (ESP32-PICO-D4)",
   "version": "1.4.1",
   "new_install_prompt_erase": true,
   "builds": [

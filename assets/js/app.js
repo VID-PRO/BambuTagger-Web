@@ -618,8 +618,8 @@
 
     const variantBlocks = variants.map((variant, index) => `
       <div class="variant-flash${index === 0 ? ' is-active' : ''}" data-flash-key="${escapeHtml(variant.key)}">
-        <esp-web-install-button manifest="${escapeHtml(variant.manifest)}">
-          <button slot="activate" class="btn btn-primary btn-lg" type="button">${icon('bolt')} ${escapeHtml(t('flasher.connectFlash'))}</button>
+        <esp-web-install-button manifest="${escapeHtml(variant.manifest)}?v=2">
+          <button slot="activate" class="btn btn-primary btn-lg" type="button">${icon('bolt')} ${escapeHtml(t('flasher.connectFlash', { product: product.name }))}</button>
           <span slot="unsupported" class="flash-fallback">${escapeHtml(t('flasher.unsupported'))}</span>
           <span slot="not-allowed" class="flash-fallback">${escapeHtml(t('flasher.notAllowed'))}</span>
         </esp-web-install-button>
