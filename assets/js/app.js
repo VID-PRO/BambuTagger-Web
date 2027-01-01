@@ -790,7 +790,7 @@
               ${escapeHtml(t('legal.country'))}
             </div>
             <div class="legal-contact">
-              <span>${escapeHtml(t('legal.email'))}: <a href="mailto:info@banbutagger.de">info@banbutagger.de</a></span>
+              <span>${escapeHtml(t('legal.email'))}: <a href="mailto:info@bambutagger.de">info@bambutagger.de</a></span>
               <span>${escapeHtml(t('legal.phone'))}: <a href="tel:+4943116072888">(0431) 16072888</a></span>
             </div>
             <p class="legal-responsible">${escapeHtml(t('legal.responsible'))}</p>
