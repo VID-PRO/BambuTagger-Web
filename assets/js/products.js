@@ -212,6 +212,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     ],
     models: [
       { label: 'BambuTagger-Knomi', file: 'BambuTagger-Knomi.3mf' },
+      { label: 'Knomi Stand', file: 'BamnuTagger-Knomi-Stand.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'Panda Knomi (ESP32-WROVER)', chip: 'ESP32', version: '1.1.4', manifest: 'firmware/knomi.json', file: 'firmware/knomi-1.1.4.bin' }
