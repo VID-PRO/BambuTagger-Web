@@ -147,8 +147,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/gateway/printer.png', 'Web-UI · Druckerkonfiguration'],
       ['assets/screenshots/gateway/network.png', 'Web-UI · Netzwerk'],
       ['assets/screenshots/gateway/guide.png', 'Web-UI · Anleitung inklusive Zertifikatsvertrauen'],
-      ['assets/screenshots/gateway/firmware.png', 'Web-UI · Firmware & OTA'],
-      ['assets/screenshots/gateway/hardware-status.png', 'Hardware · Status-LED']
+      ['assets/screenshots/gateway/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
       ['English', 'BambuTagger-Gateway-en.pdf'],
