@@ -296,14 +296,14 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', 'Touch', 'RFID', 'WLED', 'Home Assistant'],
     version: 'v1.0.6',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/shelfbuddy/mockup.png',
+    hero: 'assets/screenshots/shelfbuddy/mockup.png?v=2',
     gallery: [
       ['assets/screenshots/shelfbuddy/web-overview.png', 'Web-UI · Übersicht mit Regalvorschau und Live-Display'],
       ['assets/screenshots/shelfbuddy/web-shelves.png', 'Web-UI · Regale und Spulen'],
       ['assets/screenshots/shelfbuddy/web-settings.png', 'Web-UI · Einstellungen inklusive MQTT Discovery'],
       ['assets/screenshots/shelfbuddy/web-system.png', 'Web-UI · System, Klima und Home-Assistant-Entitäten'],
       ['assets/screenshots/shelfbuddy/display-shelf.png', 'Touchdisplay · Regalansicht mit Swatches und Klimawerten'],
-      ['assets/screenshots/shelfbuddy/mockup.png', 'Mockup · Gehäuse mit Display-Hauptseite']
+      ['assets/screenshots/shelfbuddy/mockup.png?v=2', 'Mockup · Gehäuse mit Display-Hauptseite']
     ],
     pdfs: [
       ['English', 'BambuTagger-ShelfBuddy-en.pdf'],
