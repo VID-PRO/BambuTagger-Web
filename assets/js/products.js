@@ -86,8 +86,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', '800×480', 'MQTT', 'Kamera', 'Touch'],
     version: 'v1.4.1',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/console/display-overview.png',
-    heroFit: 'contain',
+    hero: 'assets/screenshots/console/mockup.png',
     gallery: [
       ['assets/screenshots/console/overview.png', 'Web-UI · Übersicht mit Druckerkarten, Fortschritt und Temperaturen'],
       ['assets/screenshots/console/printer.png', 'Web-UI · Druckerkonfiguration'],
