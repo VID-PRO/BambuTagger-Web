@@ -492,7 +492,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'One display per shelf with configurable start shelf, swipe gestures and page indicator',
       'Spool swatches with fill level and material, plus a printer icon for spools currently used in a printer',
       'RC522 RFID scan: find spools, automatically assign them to the first free slot and highlight via WLED',
-      'Optional I²C climate sensor (SHT31/SHT35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21) with Home Assistant MQTT discovery',
+      'Optional I²C climate sensor (SHT31/SHT35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21, BME280) with Home Assistant MQTT discovery',
       'GitHub OTA, setup AP, touchscreen settings and a comprehensive web interface'
     ],
     specs: [

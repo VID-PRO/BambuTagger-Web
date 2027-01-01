@@ -279,7 +279,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       'Ein Display pro Regal mit konfigurierbarem Startregal, Wischgesten und Seitenanzeige',
       'Spulen-Swatches mit Füllstand und Material, Drucker-Icon für aktuell im Drucker verwendete Spulen',
       'RC522-RFID-Scan: Spule finden, automatisch dem ersten freien Platz zuordnen und per WLED markieren',
-      'Optionaler I²C-Klimasensor (SHT31/SHT35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21) mit Home-Assistant-MQTT-Discovery',
+      'Optionaler I²C-Klimasensor (SHT31/SHT35, SHT40/41/45, SHT21/Si7021, AHT20/AHT21, BME280) mit Home-Assistant-MQTT-Discovery',
       'GitHub-OTA, Setup-AP, Touchscreen-Einstellungen und umfangreiche Weboberfläche'
     ],
     specs: [
