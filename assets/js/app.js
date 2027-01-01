@@ -242,7 +242,7 @@
           </div>
 
           <div class="hero-stage" aria-hidden="true">
-            <img class="hero-collage" src="assets/img/hero-collage.png?v=2" alt="">
+            <img class="hero-collage" src="assets/img/hero-collage.png?v=3" alt="">
           </div>
         </section>
 
