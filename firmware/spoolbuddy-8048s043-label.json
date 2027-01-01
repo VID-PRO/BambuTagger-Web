@@ -1,0 +1,16 @@
+{
+  "name": "Sunton ESP32-8048S043 \u00b7 Label Printer",
+  "version": "3.3.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "spoolbuddy-8048s043-label-3.3.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

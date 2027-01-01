@@ -1,0 +1,193 @@
+{
+  "ams-c": [
+    {
+      "key": "default",
+      "label": "ESP32 Dev Module",
+      "chipFamily": "ESP32",
+      "version": "1.3.3",
+      "file": "ams-c-1.3.3.bin",
+      "sha256": "3fb52c77cbdff5393ec6288f34b1e238d27991418b9b89f3e885038bc807400e",
+      "manifest": "ams-c.json"
+    }
+  ],
+  "buddysearch": [
+    {
+      "key": "touch",
+      "label": "Touch \u2013 Sunton ESP32-8048S043",
+      "chipFamily": "ESP32-S3",
+      "version": "1.1.1",
+      "file": "buddysearch-touch-1.1.1.bin",
+      "sha256": "51cfaba6ab9ee547fde3334cdc703bfbba12b9cc0713cefa3554c01060ac782d",
+      "manifest": "buddysearch-touch.json"
+    },
+    {
+      "key": "headless",
+      "label": "Headless \u2013 ESP32-S3 N16R8",
+      "chipFamily": "ESP32-S3",
+      "version": "1.1.1",
+      "file": "buddysearch-headless-1.1.1.bin",
+      "sha256": "fa6489d693d1d877428b9bcfc22fb5308898925f94ff5106f6bfe40df51dc8b8",
+      "manifest": "buddysearch-headless.json"
+    }
+  ],
+  "console": [
+    {
+      "key": "default",
+      "label": "Sunton ESP32-8048S043",
+      "chipFamily": "ESP32-S3",
+      "version": "1.4.1",
+      "file": "console-1.4.1.bin",
+      "sha256": "0f118b0ca78ed4928e3eabef5d9393c46bd4c92e6cfabcc572b1277b2727cb7e",
+      "manifest": "console.json"
+    }
+  ],
+  "gateway": [
+    {
+      "key": "default",
+      "label": "Seeed XIAO ESP32-S3",
+      "chipFamily": "ESP32-S3",
+      "version": "1.1.8",
+      "file": "gateway-1.1.8.bin",
+      "sha256": "1f233a2b38acbe0cbaadbf4c9199b5c84d89cd1a475cfd38cfee7e23dea9972e",
+      "manifest": "gateway.json"
+    }
+  ],
+  "knomi": [
+    {
+      "key": "default",
+      "label": "Panda Knomi (ESP32-WROVER)",
+      "chipFamily": "ESP32",
+      "version": "1.1.4",
+      "file": "knomi-1.1.4.bin",
+      "sha256": "233b41c088c831eccd1b9014450902950b5c666eeea9b353875830c54d0c1e05",
+      "manifest": "knomi.json"
+    }
+  ],
+  "labelbuddy": [
+    {
+      "key": "default",
+      "label": "M5Stack Atom Lite (ESP32-PICO-D4)",
+      "chipFamily": "ESP32",
+      "version": "1.4.1",
+      "file": "labelbuddy-1.4.1.bin",
+      "sha256": "2cc7ed572a1d581b5d8df507c900a0236e496c7030cc735e7bf39cbb2997608f",
+      "manifest": "labelbuddy.json"
+    }
+  ],
+  "shelfbuddy": [
+    {
+      "key": "default",
+      "label": "WT32-SC01 Plus",
+      "chipFamily": "ESP32-S3",
+      "version": "1.0.6",
+      "file": "shelfbuddy-1.0.6.bin",
+      "sha256": "d192762785411a1ae24a95488026624d2e407e3a590083473955c3ff63fd08a9",
+      "manifest": "shelfbuddy.json"
+    }
+  ],
+  "spoolbuddy": [
+    {
+      "key": "wt32-brotherql",
+      "label": "WT32-SC01 Plus \u00b7 Brother QL",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-wt32-brotherql-3.3.1.bin",
+      "sha256": "b2c6363f2953bb844928a1399d62324ead618aff013c58272f29c41732ba98f3",
+      "manifest": "spoolbuddy-wt32-brotherql.json"
+    },
+    {
+      "key": "wt32-label",
+      "label": "WT32-SC01 Plus \u00b7 Label Printer",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-wt32-label-3.3.1.bin",
+      "sha256": "def0364e4ab26768e75242e40618931c3583372ad759b5b5762f56ee76feddfd",
+      "manifest": "spoolbuddy-wt32-label.json"
+    },
+    {
+      "key": "pandatouch-brotherql",
+      "label": "Panda Touch \u00b7 Brother QL",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-pandatouch-brotherql-3.3.1.bin",
+      "sha256": "82450edd413191b38b542d7569ae6ec7ccff9a972d350db07d0226c5abf25cb7",
+      "manifest": "spoolbuddy-pandatouch-brotherql.json"
+    },
+    {
+      "key": "pandatouch-label",
+      "label": "Panda Touch \u00b7 Label Printer",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-pandatouch-label-3.3.1.bin",
+      "sha256": "856ff649ebb035e834878a0ea6b814c032d37d5c2ff85706a31607ae35efe05c",
+      "manifest": "spoolbuddy-pandatouch-label.json"
+    },
+    {
+      "key": "8048s043-brotherql",
+      "label": "Sunton ESP32-8048S043 \u00b7 Brother QL",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-8048s043-brotherql-3.3.1.bin",
+      "sha256": "8eada1b1fb98f25adff60ca4f6c0c5760e7a4d97eb49b21e526417bbe93b3024",
+      "manifest": "spoolbuddy-8048s043-brotherql.json"
+    },
+    {
+      "key": "8048s043-label",
+      "label": "Sunton ESP32-8048S043 \u00b7 Label Printer",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-8048s043-label-3.3.1.bin",
+      "sha256": "db9b9026c0d399098742a70b03ec0bdb38100f35d5840e032978c054f1ecda99",
+      "manifest": "spoolbuddy-8048s043-label.json"
+    },
+    {
+      "key": "8048s070-brotherql",
+      "label": "Sunton ESP32-8048S070 \u00b7 Brother QL",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-8048s070-brotherql-3.3.1.bin",
+      "sha256": "df8f3514acc822ed073bef667ddf362139ee9d49cfff3f894237299369d33e3d",
+      "manifest": "spoolbuddy-8048s070-brotherql.json"
+    },
+    {
+      "key": "8048s070-label",
+      "label": "Sunton ESP32-8048S070 \u00b7 Label Printer",
+      "chipFamily": "ESP32-S3",
+      "version": "3.3.1",
+      "file": "spoolbuddy-8048s070-label-3.3.1.bin",
+      "sha256": "ced4ade2b0f4c30fb191c22326694007405aa4411c162558d0a3098b3d26acd4",
+      "manifest": "spoolbuddy-8048s070-label.json"
+    }
+  ],
+  "status": [
+    {
+      "key": "esp32s3",
+      "label": "ESP32-S3",
+      "chipFamily": "ESP32-S3",
+      "version": "1.0.4",
+      "file": "status-esp32s3-1.0.4.bin",
+      "sha256": "8d7fcbb716a7972c02960afab2499c8dd4d466e8fc7bd988ea5003282b82df45",
+      "manifest": "status-esp32s3.json"
+    },
+    {
+      "key": "biqu",
+      "label": "BIQU Panda Status (ESP32-C3)",
+      "chipFamily": "ESP32-C3",
+      "version": "1.0.4",
+      "file": "status-biqu-1.0.4.bin",
+      "sha256": "876aeecf8c5d923c456cff5fb2bf26504d5bff7f0b7ab96fe3037b30e683b493",
+      "manifest": "status-biqu.json"
+    }
+  ],
+  "touch": [
+    {
+      "key": "default",
+      "label": "Guition JC8048W550 (ESP32-S3)",
+      "chipFamily": "ESP32-S3",
+      "version": "2.1.5",
+      "file": "touch-2.1.5.bin",
+      "sha256": "d424d42f57aadc4654fa2e6da0bb10d675e3447afaf2a866eb3f1ae6eff66bae",
+      "manifest": "touch.json"
+    }
+  ]
+}

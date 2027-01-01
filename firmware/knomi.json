@@ -1,0 +1,16 @@
+{
+  "name": "Panda Knomi (ESP32-WROVER)",
+  "version": "1.1.4",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "knomi-1.1.4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

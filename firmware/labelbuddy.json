@@ -1,0 +1,16 @@
+{
+  "name": "M5Stack Atom Lite (ESP32-PICO-D4)",
+  "version": "1.4.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "labelbuddy-1.4.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

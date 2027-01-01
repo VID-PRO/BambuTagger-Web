@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="BambuTagger Produkte: Displays, RFID-Tools, Bridges und Firmware für Bambu Lab & Bambuddy – mit Dokumentation, GitHub-Repository und Browser-Flasher.">
+  <meta property="og:title" content="BambuTagger – Produkte & Browser-Flasher">
+  <meta property="og:description" content="Alle BambuTagger-Projekte im Überblick: Screenshots, PDF-Dokumentation, GitHub-Repositories und Firmware direkt im Browser flashen.">
+  <meta property="og:type" content="website">
+  <title>BambuTagger – Produkte & Browser-Flasher</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo/favicon.svg">
+  <link rel="alternate icon" type="image/x-icon" href="assets/logo/favicon.ico">
+  <link rel="apple-touch-icon" href="assets/logo/bambutagger.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Zum Inhalt springen</a>
+
+  <header class="site-header" id="siteHeader">
+    <div class="nav-shell">
+      <a href="#/" class="brand" aria-label="BambuTagger Startseite">
+        <img src="assets/logo/bambutagger.png" alt="BambuTagger Logo" class="brand-logo" width="40" height="40">
+        <span class="brand-copy">
+          <span class="brand-name">BambuTagger</span>
+          <span class="brand-sub">Produkte &amp; Flasher</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Hauptnavigation">
+        <a href="#/" data-nav="home">Start</a>
+        <a href="#/produkte" data-nav="produkte">Produkte</a>
+        <a href="#/flasher" data-nav="flasher">Browser-Flasher</a>
+        <a href="https://github.com/VID-PRO" target="_blank" rel="noopener" class="nav-external">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .8a11.2 11.2 0 0 0-3.54 21.83c.56.1.77-.24.77-.54v-2.1c-3.12.68-3.78-1.33-3.78-1.33-.5-1.3-1.24-1.65-1.24-1.65-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15 1 1.7 2.61 1.21 3.25.93.1-.72.39-1.21.7-1.49-2.49-.28-5.1-1.24-5.1-5.52 0-1.22.44-2.22 1.15-3-.12-.28-.5-1.42.11-2.96 0 0 .94-.3 3.08 1.15a10.7 10.7 0 0 1 5.6 0c2.14-1.45 3.08-1.15 3.08-1.15.61 1.54.23 2.68.11 2.96.72.78 1.15 1.78 1.15 3 0 4.29-2.62 5.23-5.12 5.5.4.35.76 1.03.76 2.08v3.08c0 .3.2.65.78.54A11.2 11.2 0 0 0 12 .8Z" fill="currentColor"/></svg>
+          GitHub
+        </a>
+      </nav>
+
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Menü öffnen" aria-expanded="false" aria-controls="mainNav">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="site-main" tabindex="-1">
+    <div class="loading-state" id="appLoading">
+      <img src="assets/logo/bambutagger.png" alt="" width="56" height="56">
+      <span>Produkte werden geladen …</span>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-shell">
+      <div class="footer-brand">
+        <img src="assets/logo/bambutagger.png" alt="" width="34" height="34">
+        <div>
+          <strong>BambuTagger</strong>
+          <span>Open-Source-Werkzeuge rund um Bambu Lab &amp; Bambuddy.</span>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.bambutagger.de" target="_blank" rel="noopener">bambutagger.de</a>
+        <a href="https://github.com/VID-PRO" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/maziggy/bambuddy" target="_blank" rel="noopener">Bambuddy</a>
+        <a href="https://ko-fi.com/bambutagger" target="_blank" rel="noopener">Ko-fi</a>
+      </div>
+      <p class="footer-note">Unabhängiges Community-Projekt – nicht mit Bambu Lab, Bambuddy oder den genannten Hardware-Herstellern verbunden. Firmware und Dokumentationen stehen unter den Lizenzen der jeweiligen Projekte.</p>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot-Ansicht">
+    <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Schließen">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button class="lightbox-nav prev" id="lightboxPrev" type="button" aria-label="Vorheriges Bild">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightboxImage" src="" alt="">
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+    <button class="lightbox-nav next" id="lightboxNext" type="button" aria-label="Nächstes Bild">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <span class="lightbox-count" id="lightboxCount"></span>
+  </div>
+
+  <script type="module" src="https://unpkg.com/esp-web-tools@10.0.0/dist/web/install-button.js?module"></script>
+  <script src="assets/js/products.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

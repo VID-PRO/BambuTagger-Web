@@ -1,0 +1,16 @@
+{
+  "name": "Panda Touch \u00b7 Label Printer",
+  "version": "3.3.1",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "spoolbuddy-pandatouch-label-3.3.1.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

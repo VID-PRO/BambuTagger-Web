@@ -1,0 +1,16 @@
+{
+  "name": "BIQU Panda Status (ESP32-C3)",
+  "version": "1.0.4",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "status-biqu-1.0.4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
