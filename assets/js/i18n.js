@@ -510,7 +510,8 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Shelves and spools',
       'Web UI · Settings including MQTT Discovery',
       'Web UI · System, climate and Home Assistant entities',
-      'Touchscreen · Shelf view with swatches and climate readings'
+      'Touchscreen · Shelf view with swatches and climate readings',
+      'Mockup · enclosure with main display screen'
     ],
     flashNote: 'This firmware is built for the WT32-SC01 Plus. After flashing, the device starts a setup AP if no Wi-Fi is configured yet.'
   },
