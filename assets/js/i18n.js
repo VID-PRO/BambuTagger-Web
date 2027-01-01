@@ -445,7 +445,15 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Reaction studio for custom GIFs',
       'Web UI · Printer & MQTT',
       'Web UI · Network',
-      'Web UI · Firmware & OTA'
+      'Web UI · Firmware & OTA',
+      'Display · Printing',
+      'Display · Paused',
+      'Display · Heating nozzle',
+      'Display · Idle',
+      'Display · Finished',
+      'Display · Error',
+      'Display · Setup (hotspot)',
+      'Display · Firmware update',
     ],
     flashNote: 'For the initial installation, put the Panda Knomi into download mode (hold BOOT while connecting USB-C). An OTA image for the ESP8266 MiniTV is also available in the GitHub release.'
   },
@@ -536,7 +544,13 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Printer and AMS trays',
       'Web UI · Network',
       'Web UI · System & firmware',
-      'Touchscreen · AMS view on the Panda Touch'
+      'Touchscreen · AMS view on the Panda Touch',
+      'Touchscreen · Inventory on the Panda Touch',
+      'Touchscreen · NFC spool on the Panda Touch',
+      'Touchscreen · Write menu on the Panda Touch',
+      'Touchscreen · AMS view at 480×320 (WT32-SC01 Plus)',
+      'Touchscreen · NFC spool at 480×320 (WT32-SC01 Plus)',
+      'Touchscreen · Quick weight at 480×320 (WT32-SC01 Plus)',
     ],
     flashNote: 'Choose the board and label printer variant that matches your hardware. All SpoolBuddy images are factory images for ESP32-S3 and are flashed at address 0x0.'
   },
@@ -600,7 +614,14 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · System',
       'Display · Read tag',
       'Display · Write menu',
-      'Hardware · BambuTagger-Touch with 5″ display'
+      'Hardware · BambuTagger-Touch with 5″ display',
+      'Display · BambuMan library',
+      'Display · Color picker',
+      'Display · GitHub library',
+      'Display · Library',
+      'Display · System',
+      'Display · Tag information',
+      'Display · Write progress',
     ],
     flashNote: 'This firmware is built for the Guition JC8048W550 with ESP32-S3-N16R8, 5″ display and RC522.'
   }

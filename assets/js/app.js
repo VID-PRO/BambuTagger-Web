@@ -382,7 +382,7 @@
     return `
       <article class="product-card">
         <a class="card-media" href="#/produkt/${product.slug}" aria-label="${escapeHtml(product.name)} ${escapeHtml(t('common.open'))}">
-          <img loading="lazy" src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)}: ${escapeHtml(productText(product, 'tagline'))}">
+          <img loading="lazy" class="${product.heroFit === 'contain' ? 'is-contain' : ''}" src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)}: ${escapeHtml(productText(product, 'tagline'))}">
           <span class="media-badges">
             <span class="badge badge-neutral">${escapeHtml(categoryLabel(product.category))}</span>
             ${flashBadge}
@@ -467,7 +467,7 @@
 
           <div class="detail-visual">
             <div class="screenshot-frame">
-              <img src="${escapeHtml(product.hero)}" alt="${galleryAriaLabel}">
+              <img class="${product.heroFit === 'contain' ? 'is-contain' : ''}" src="${escapeHtml(product.hero)}" alt="${escapeHtml(product.name)} – ${escapeHtml(productText(product, 'tagline'))}">
             </div>
             <div class="frame-caption">
               <span><strong>${escapeHtml(product.fullName)}</strong> · ${escapeHtml(t('common.screenshot'))}</span>
@@ -531,7 +531,7 @@
           <div class="related-grid">
             ${relatedProducts(product).map((item) => `
               <a class="related-card" href="#/produkt/${item.slug}">
-                <img loading="lazy" src="${escapeHtml(item.hero)}" alt="">
+                <img loading="lazy" class="${item.heroFit === 'contain' ? 'is-contain' : ''}" src="${escapeHtml(item.hero)}" alt="">
                 <span class="rc-copy">
                   <strong>${escapeHtml(item.name)}</strong>
                   <small>${escapeHtml(productText(item, 'tagline'))}</small>
