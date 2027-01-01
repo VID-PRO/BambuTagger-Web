@@ -46,8 +46,12 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/ams-c/hardware-pcb.png', 'Hardware · Platine']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-AMS-C.pdf'],
-      ['English', 'BambuTagger-AMS-C-en.pdf']
+      ['English', 'BambuTagger-AMS-C-en.pdf'],
+      ['Deutsch', 'BambuTagger-AMS-C-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-AMS', file: 'BambuTagger-AMS.3mf' },
+      { label: 'BambuTagger-AMS-AMS', file: 'BambuTagger-AMS-AMS.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'ESP32 Dev Module', chip: 'ESP32', version: '1.3.3', manifest: 'firmware/ams-c.json', file: 'firmware/ams-c-1.3.3.bin' }
@@ -97,8 +101,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/console/hardware-main.jpg', 'Hardware · Sunton ESP32-8048S043']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-Console.pdf'],
-      ['English', 'BambuTagger-Console-en.pdf']
+      ['English', 'BambuTagger-Console-en.pdf'],
+      ['Deutsch', 'BambuTagger-Console-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-Console', file: 'BambuTagger-Console.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'Sunton ESP32-8048S043', chip: 'ESP32-S3', version: '1.4.1', manifest: 'firmware/console.json', file: 'firmware/console-1.4.1.bin' }
@@ -144,8 +151,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/gateway/hardware-status.png', 'Hardware · Status-LED']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-Gateway.pdf'],
-      ['English', 'BambuTagger-Gateway-en.pdf']
+      ['English', 'BambuTagger-Gateway-en.pdf'],
+      ['Deutsch', 'BambuTagger-Gateway-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-Gateway', file: 'BambuTagger-Gateway.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'Seeed XIAO ESP32-S3', chip: 'ESP32-S3', version: '1.1.8', manifest: 'firmware/gateway.json', file: 'firmware/gateway-1.1.8.bin' }
@@ -192,8 +202,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/knomi/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-Knomi.pdf'],
-      ['English', 'BambuTagger-Knomi-en.pdf']
+      ['English', 'BambuTagger-Knomi-en.pdf'],
+      ['Deutsch', 'BambuTagger-Knomi-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-Knomi', file: 'BambuTagger-Knomi.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'Panda Knomi (ESP32-WROVER)', chip: 'ESP32', version: '1.1.4', manifest: 'firmware/knomi.json', file: 'firmware/knomi-1.1.4.bin' }
@@ -238,8 +251,8 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/labelbuddy/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-LabelBuddy.pdf'],
-      ['English', 'BambuTagger-LabelBuddy-en.pdf']
+      ['English', 'BambuTagger-LabelBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-LabelBuddy-de.pdf']
     ],
     firmware: [
       { key: 'default', label: 'M5Stack Atom Lite (ESP32-PICO-D4)', chip: 'ESP32', version: '1.4.1', manifest: 'firmware/labelbuddy.json', file: 'firmware/labelbuddy-1.4.1.bin' }
@@ -284,7 +297,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/shelfbuddy/display-shelf.png', 'Touchdisplay · Regalansicht mit Swatches und Klimawerten']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-ShelfBuddy.pdf']
+      ['English', 'BambuTagger-ShelfBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-ShelfBuddy-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-ShelfBuddy', file: 'BambuTagger-ShelfBuddy.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'WT32-SC01 Plus', chip: 'ESP32-S3', version: '1.0.6', manifest: 'firmware/shelfbuddy.json', file: 'firmware/shelfbuddy-1.0.6.bin' }
@@ -332,8 +349,14 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/spoolbuddy/hardware-wt32-case.jpg', 'Hardware · WT32-Handheld-Case']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-SpoolBuddy.pdf'],
-      ['English', 'BambuTagger-SpoolBuddy-en.pdf']
+      ['English', 'BambuTagger-SpoolBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-SpoolBuddy-de.pdf']
+    ],
+    models: [
+      { label: 'SpoolBuddy', file: 'BambuTagger-SpoolBuddy.3mf' },
+      { label: 'SpoolBuddy 7″', file: 'BambuTagger-SpoolBuddy-7.3mf' },
+      { label: 'SpoolBuddy SpoolEase', file: 'BambuTagger-SpoolBuddy-Ease.3mf' },
+      { label: 'SpoolBuddy Tiger', file: 'BambuTagger-SpoolBuddy-Tiger.3mf' },
     ],
     firmware: [
       { key: 'wt32-brotherql', label: 'WT32-SC01 Plus · Brother QL', board: 'wt32', output: 'brotherql', chip: 'ESP32-S3', version: '3.3.1', manifest: 'firmware/spoolbuddy-wt32-brotherql.json', file: 'firmware/spoolbuddy-wt32-brotherql-3.3.1.bin' },
@@ -384,8 +407,8 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/status/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-Status.pdf'],
-      ['English', 'BambuTagger-Status-en.pdf']
+      ['English', 'BambuTagger-Status-en.pdf'],
+      ['Deutsch', 'BambuTagger-Status-de.pdf']
     ],
     firmware: [
       { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.4', manifest: 'firmware/status-esp32s3.json', file: 'firmware/status-esp32s3-1.0.4.bin' },
@@ -436,8 +459,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['assets/screenshots/touch/hardware-touch.jpg', 'Hardware · BambuTagger-Touch mit 5″-Display']
     ],
     pdfs: [
-      ['Deutsch', 'BambuTagger-Touch.pdf'],
-      ['English', 'BambuTagger-Touch-en.pdf']
+      ['English', 'BambuTagger-Touch-en.pdf'],
+      ['Deutsch', 'BambuTagger-Touch-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-Touch', file: 'BambuTagger-Touch.3mf' },
     ],
     firmware: [
       { key: 'default', label: 'Guition JC8048W550 (ESP32-S3)', chip: 'ESP32-S3', version: '2.1.5', manifest: 'firmware/touch.json', file: 'firmware/touch-2.1.5.bin' }

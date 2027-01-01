@@ -106,12 +106,14 @@
     book: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v16H7.5A2.5 2.5 0 0 0 5 21.5v-16Zm0 14A2.5 2.5 0 0 1 7.5 17H19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     external: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5m0-5-8 8m8-8-9-1.5M19 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     code: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-5 5 5 5m8-10 5 5-5 5M13.5 4l-3 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
-    browser: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>'
+    browser: '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3 9h18M7 6.5h.01M10 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>',
+    model: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 8 4.5v9L12 21l-8-4.5v-9L12 3Zm0 9 8-4.5M12 12 4 7.5M12 12v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>'
   };
 
   const repoUrl = (product) => `https://github.com/VID-PRO/${product.repo}`;
   const releasesUrl = (product) => `${repoUrl(product)}/releases`;
   const pdfUrl = (product, file) => `https://github.com/VID-PRO/${product.repo}/raw/main/${encodeURIComponent(file)}`;
+  const modelUrl = (product, file) => `https://github.com/VID-PRO/${product.repo}/raw/main/3DPrints/${encodeURIComponent(file)}`;
 
   function icon(name) {
     return ICONS[name] || '';
@@ -424,6 +426,10 @@
     const pdfButtons = product.pdfs.map(([code, file]) =>
       `<a class="btn btn-ghost btn-sm" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">${icon('pdf')} PDF ${escapeHtml(pdfLanguageLabel(code))}</a>`
     ).join('');
+    const models = Array.isArray(product.models) ? product.models : [];
+    const modelButtons = models.map((model) =>
+      `<a class="btn btn-ghost btn-sm" href="${modelUrl(product, model.file)}" target="_blank" rel="noopener" download title="${escapeHtml(model.file)}">${icon('model')} 3MF ${escapeHtml(model.label)}</a>`
+    ).join('');
     const galleryAriaLabel = escapeHtml(gallery[0] ? gallery[0].caption : product.name);
 
     main.innerHTML = `
@@ -456,6 +462,7 @@
             <div class="detail-pdf-row">
               ${pdfButtons}
             </div>
+            ${models.length ? `<div class="detail-model-row" aria-label="${escapeHtml(t('common.modelDownloads'))}">${modelButtons}</div>` : ''}
           </div>
 
           <div class="detail-visual">
@@ -568,14 +575,6 @@
             <a class="btn btn-secondary" href="${repoUrl(product)}#readme" target="_blank" rel="noopener">${icon('book')} ${escapeHtml(t('common.readmeSimulator'))}</a>
             <a class="btn btn-ghost" href="${releasesUrl(product)}" target="_blank" rel="noopener">${icon('external')} ${escapeHtml(t('common.releasesOnGithub'))}</a>
           </div>
-          <div class="flash-docs">
-            ${product.pdfs.map(([code, file]) => `
-              <a class="doc-link" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">
-                <span class="doc-icon">${icon('pdf')}</span>
-                <span><strong>${escapeHtml(file)}</strong><small>${escapeHtml(t('common.pdfDocLanguage', { lang: pdfLanguageLabel(code) }))}</small></span>
-              </a>
-            `).join('')}
-          </div>
         </section>
       `;
     }
@@ -656,15 +655,6 @@
             ${variantBlocks}
             <p class="flash-note"><strong>${escapeHtml(t('flasher.howPrefix'))}</strong> ${escapeHtml(t('flasher.howText'))}</p>
           </div>
-        </div>
-
-        <div class="flash-docs">
-          ${product.pdfs.map(([code, file]) => `
-            <a class="doc-link" href="${pdfUrl(product, file)}" target="_blank" rel="noopener">
-              <span class="doc-icon">${icon('pdf')}</span>
-              <span><strong>${escapeHtml(file)}</strong><small>${escapeHtml(t('common.pdfDocLanguage', { lang: pdfLanguageLabel(code) }))}</small></span>
-            </a>
-          `).join('')}
         </div>
       </section>
     `;

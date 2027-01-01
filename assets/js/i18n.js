@@ -42,7 +42,8 @@ window.BAMBUTAGGER_I18N = {
       allReleases: 'Alle Releases',
       firmwareVersion: 'Firmware',
       pdfDocLanguage: 'PDF-Dokumentation · {lang}',
-      pdfDocShort: 'PDF-Dokumentation'
+      pdfDocShort: 'PDF-Dokumentation',
+      modelDownloads: '3D-Druckdateien'
     },
     home: {
       pageTitle: 'BambuTagger – Produkte & Browser-Flasher',
@@ -196,7 +197,8 @@ window.BAMBUTAGGER_I18N = {
       allReleases: 'All releases',
       firmwareVersion: 'Firmware',
       pdfDocLanguage: 'PDF documentation · {lang}',
-      pdfDocShort: 'PDF documentation'
+      pdfDocShort: 'PDF documentation',
+      modelDownloads: '3D print files'
     },
     home: {
       pageTitle: 'BambuTagger – Products & Browser Flasher',
