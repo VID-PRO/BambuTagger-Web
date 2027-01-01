@@ -79,14 +79,15 @@
     }
     if (raw === 'produkte') return { name: 'home', section: 'produkte' };
     if (raw === 'flasher') return { name: 'home', section: 'flasher' };
+    if (raw === 'impressum') return { name: 'legal', section: 'impressum' };
+    if (raw === 'haftungsausschluss') return { name: 'legal', section: 'haftungsausschluss' };
     return { name: 'home' };
   }
 
   function setActiveNav(route) {
-    let active = 'home';
-    if (route.name === 'product') active = 'produkte';
-    else if (route.section === 'produkte') active = 'produkte';
-    else if (route.section === 'flasher') active = 'flasher';
+    let active = null;
+    if (route.name === 'home') active = route.section === 'produkte' ? 'produkte' : route.section === 'flasher' ? 'flasher' : 'home';
+    else if (route.name === 'product') active = 'produkte';
     $$('.main-nav [data-nav]').forEach((link) => {
       link.classList.toggle('is-active', link.dataset.nav === active);
     });
@@ -98,6 +99,8 @@
     setActiveNav(route);
     if (route.name === 'product') {
       renderProduct(route.slug);
+    } else if (route.name === 'legal') {
+      renderLegal(route.section);
     } else {
       renderHome(route.section);
     }
@@ -658,6 +661,90 @@
       </div>
     `;
     window.scrollTo(0, 0);
+  }
+
+  /* ---------------------------------------------------------------------
+   * Legal pages
+   * ------------------------------------------------------------------- */
+  function renderLegal(section) {
+    const isDisclaimer = section === 'haftungsausschluss';
+    document.title = `${isDisclaimer ? 'Haftungsausschluss' : 'Impressum'} – BambuTagger`;
+    main.innerHTML = `
+      <div class="page-enter legal-page">
+        <nav class="breadcrumb" aria-label="Brotkrumen">
+          <a href="#/">Start</a>${icon('chevron')}
+          <span aria-current="page">${isDisclaimer ? 'Haftungsausschluss' : 'Impressum'}</span>
+        </nav>
+
+        <header class="legal-hero">
+          <span class="eyebrow">Rechtliches</span>
+          <h1 class="detail-title">Impressum &amp; Haftungsausschluss</h1>
+          <p class="detail-desc">Anbieterkennzeichnung und rechtliche Hinweise für das unabhängige Community-Projekt BambuTagger.</p>
+        </header>
+
+        <div class="legal-grid">
+          <section class="panel legal-card" id="impressum" aria-labelledby="impressumTitle">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Angaben gemäß § 5 DDG</span>
+                <h2 class="panel-title" id="impressumTitle">Impressum</h2>
+              </div>
+            </div>
+            <div class="legal-address">
+              <strong>BambuTagger</strong>
+              Björn Blöhdorn<br>
+              Noordiek 11<br>
+              24248 Mönkeberg<br>
+              Deutschland
+            </div>
+            <div class="legal-contact">
+              <span>E-Mail: <a href="mailto:info@banbutagger.de">info@banbutagger.de</a></span>
+              <span>Telefon: <a href="tel:+4943116072888">(0431) 16072888</a></span>
+            </div>
+            <p class="legal-responsible">Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV: Björn Blöhdorn, Noordiek 11, 24248 Mönkeberg.</p>
+          </section>
+
+          <section class="panel legal-card" id="haftungsausschluss" aria-labelledby="disclaimerTitle">
+            <div class="panel-head">
+              <div>
+                <span class="eyebrow">Rechtliche Hinweise</span>
+                <h2 class="panel-title" id="disclaimerTitle">Haftungsausschluss</h2>
+              </div>
+            </div>
+            <div class="legal-prose">
+              <div>
+                <h3>Haftung für Inhalte</h3>
+                <p>Die Inhalte dieser Website wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte wird jedoch keine Gewähr übernommen. Als Diensteanbieter sind wir für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. Wir sind jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen. Verpflichtungen zur Entfernung oder Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon unberührt. Eine diesbezügliche Haftung ist erst ab dem Zeitpunkt der Kenntnis einer konkreten Rechtsverletzung möglich. Bei Bekanntwerden entsprechender Rechtsverletzungen werden wir diese Inhalte unverzüglich entfernen.</p>
+              </div>
+              <div>
+                <h3>Haftung für Links</h3>
+                <p>Diese Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf mögliche Rechtsverstöße überprüft; rechtswidrige Inhalte waren dabei nicht erkennbar. Eine permanente inhaltliche Kontrolle der verlinkten Seiten ist ohne konkrete Anhaltspunkte einer Rechtsverletzung nicht zumutbar. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Links unverzüglich entfernen.</p>
+              </div>
+              <div>
+                <h3>Urheberrecht</h3>
+                <p>Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechts bedürfen der schriftlichen Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind nur für den privaten, nicht kommerziellen Gebrauch gestattet. Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen werden wir derartige Inhalte unverzüglich entfernen.</p>
+              </div>
+              <div>
+                <h3>Software, Firmware und Anleitungen</h3>
+                <p>Die auf dieser Website vorgestellten Projekte, Software- und Firmware-Versionen, Flash-Dateien und Anleitungen werden ohne Gewähr für Funktion, Stabilität oder Eignung für einen bestimmten Zweck bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr. Insbesondere für Schäden an Geräten, Druckern, Hardware, Speichermedien, Daten oder daraus resultierende Folge- und Vermögensschäden wird – soweit gesetzlich zulässig – keine Haftung übernommen. Vor dem Flashen oder Installieren sollte stets geprüft werden, ob die Firmware zur vorhandenen Hardware passt.</p>
+              </div>
+              <div>
+                <h3>Unabhängigkeit und Marken Dritter</h3>
+                <p>BambuTagger ist ein unabhängiges Community-Projekt und steht in keiner Verbindung zu Bambu Lab, Bambuddy oder den Herstellern genannter Hardware. Genannte Marken, Produktnamen, Logos und Screenshots Dritter sind Eigentum der jeweiligen Rechteinhaber und werden ausschließlich zur Beschreibung und Zuordnung der Projekte verwendet.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    `;
+
+    window.scrollTo(0, 0);
+    if (isDisclaimer) {
+      window.setTimeout(() => {
+        const target = document.getElementById('haftungsausschluss');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
+    }
   }
 
   /* ---------------------------------------------------------------------
