@@ -9,7 +9,7 @@ Moderne Produktseite für alle BambuTagger-Projekte im Dark/Mint-Farbschema der 
 - PDF-Downloads (Deutsch/Englisch) direkt von GitHub, sofern im jeweiligen Repository vorhanden
 - Link zum GitHub-Repository und zu den GitHub-Releases jedes Projekts
 - Browser-Flasher auf Basis von [ESP Web Tools](https://esphome.github.io/esp-web-tools/) für alle Produkte mit veröffentlichter Firmware
-- Mehrere Firmware-Varianten pro Produkt (z. B. Board-/Druckerauswahl bei SpoolBuddy oder Touch/Headless bei BuddySearch)
+- Mehrere Firmware-Varianten pro Produkt (z. B. Board-/Druckerauswahl bei SpoolBuddy oder ESP32-S3/ESP32-C3 bei Status)
 - Responsive Layout für Desktop, Tablet und Smartphone
 
 ## Projektstruktur
@@ -53,7 +53,6 @@ Für die Aufnahme neuer Firmware-Versionen:
 | Produkt | Variante(n) | Release |
 | --- | --- | --- |
 | BambuTagger-AMS-C | ESP32 Dev Module | v1.3.3 |
-| BambuTagger-BuddySearch | Touch (Sunton ESP32-8048S043), Headless (ESP32-S3 N16R8) | v1.1.1 |
 | BambuTagger-Console | Sunton ESP32-8048S043 | v1.4.1 |
 | BambuTagger-Gateway | Seeed XIAO ESP32-S3 | v1.1.8 |
 | BambuTagger-Knomi | Panda Knomi (ESP32-WROVER) | v1.1.4 |
@@ -63,7 +62,6 @@ Für die Aufnahme neuer Firmware-Versionen:
 | BambuTagger-Status | ESP32-S3, BIQU Panda Status (ESP32-C3) | v1.0.4 |
 | BambuTagger-Touch | Guition JC8048W550 (ESP32-S3) | v2.1.5 |
 
-BambuTagger-BamBuddy-P4 hat noch kein Firmware-Release und verweist auf Repository, Simulator und PDF-Dokumentation.
 
 Die Firmware-Images und PDF-Dokumente stammen aus den jeweiligen BambuTagger-Repositories und stehen unter deren Lizenzen. Die Rechte an Logos, Screenshots und Dokumentationen liegen bei den jeweiligen Projekten.
 

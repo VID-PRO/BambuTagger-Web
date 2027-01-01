@@ -10,26 +10,6 @@
       "manifest": "ams-c.json"
     }
   ],
-  "buddysearch": [
-    {
-      "key": "touch",
-      "label": "Touch \u2013 Sunton ESP32-8048S043",
-      "chipFamily": "ESP32-S3",
-      "version": "1.1.1",
-      "file": "buddysearch-touch-1.1.1.bin",
-      "sha256": "51cfaba6ab9ee547fde3334cdc703bfbba12b9cc0713cefa3554c01060ac782d",
-      "manifest": "buddysearch-touch.json"
-    },
-    {
-      "key": "headless",
-      "label": "Headless \u2013 ESP32-S3 N16R8",
-      "chipFamily": "ESP32-S3",
-      "version": "1.1.1",
-      "file": "buddysearch-headless-1.1.1.bin",
-      "sha256": "fa6489d693d1d877428b9bcfc22fb5308898925f94ff5106f6bfe40df51dc8b8",
-      "manifest": "buddysearch-headless.json"
-    }
-  ],
   "console": [
     {
       "key": "default",
