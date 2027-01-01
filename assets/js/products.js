@@ -187,8 +187,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32', 'Runddisplay', 'MQTT', 'GIFs', 'Web-UI'],
     version: 'v1.1.4',
     license: 'GPL-3.0',
-    hero: 'assets/screenshots/knomi/display-printing.png',
-    heroFit: 'contain',
+    hero: 'assets/screenshots/knomi/mockup.png',
     gallery: [
       ['assets/screenshots/knomi/overview.png', 'Web-UI · Übersicht mit Live-Vorschau des runden Displays'],
       ['assets/screenshots/knomi/preview-states.png', 'Web-UI · Vorschau-Zustände'],
