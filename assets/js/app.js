@@ -242,19 +242,7 @@
           </div>
 
           <div class="hero-stage" aria-hidden="true">
-            <div class="stage-badge">
-              <img src="assets/logo/bambutagger.png" alt="">
-              <span><strong>BambuTagger</strong><small>${escapeHtml(t('home.stageBadge'))}</small></span>
-            </div>
-            <figure class="stage-card stage-a">
-              <img src="assets/screenshots/console/overview.png" alt="">
-            </figure>
-            <figure class="stage-card stage-b">
-              <img src="assets/screenshots/shelfbuddy/display-shelf.png" alt="">
-            </figure>
-            <figure class="stage-card stage-c">
-              <img src="assets/screenshots/knomi/preview-states.png" alt="">
-            </figure>
+            <img class="hero-collage" src="assets/img/hero-collage.png?v=1" alt="">
           </div>
         </section>
 
