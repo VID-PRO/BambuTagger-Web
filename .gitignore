@@ -2,3 +2,6 @@
 Thumbs.db
 *.log
 __pycache__/
+
+# Lokales Deployment-Skript (nicht im Repository)
+deploy-to-238.ps1
