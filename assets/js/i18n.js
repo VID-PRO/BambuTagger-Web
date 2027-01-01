@@ -55,8 +55,6 @@ window.BAMBUTAGGER_I18N = {
       stageBadge: 'Produkte & Flasher',
       proof: [
         { label: 'Projekte', sub: 'Von Displays über RFID bis zu Bridges' },
-        { label: 'PDF-Dokumente', sub: 'Auf Deutsch & Englisch, direkt auf GitHub' },
-        { label: 'Browser-Flasher', sub: 'Firmware per USB direkt im Browser schreiben' },
         { label: 'Firmware-Varianten', sub: 'Passend für Board, Display und Hardware' }
       ],
       productsEyebrow: 'Produkte',
@@ -211,8 +209,6 @@ window.BAMBUTAGGER_I18N = {
       stageBadge: 'Products & Flasher',
       proof: [
         { label: 'Projects', sub: 'From displays and RFID to bridges' },
-        { label: 'PDF documents', sub: 'In German & English, directly on GitHub' },
-        { label: 'Browser flashers', sub: 'Write firmware via USB right in your browser' },
         { label: 'Firmware variants', sub: 'Matching board, display and hardware' }
       ],
       productsEyebrow: 'Products',

@@ -118,10 +118,8 @@
   }
 
   function productStats() {
-    const pdfs = PRODUCTS.reduce((sum, p) => sum + p.pdfs.length, 0);
-    const flashable = PRODUCTS.filter((p) => p.firmware.length > 0).length;
     const variants = PRODUCTS.reduce((sum, p) => sum + p.firmware.length, 0);
-    return { pdfs, flashable, variants };
+    return { variants };
   }
 
   /* ---------------------------------------------------------------------
@@ -206,7 +204,7 @@
     document.title = t('home.pageTitle');
     const stats = productStats();
     const proof = t('home.proof');
-    const proofValues = [PRODUCTS.length, stats.pdfs, stats.flashable, stats.variants];
+    const proofValues = [PRODUCTS.length, stats.variants];
     const tags = t('home.tags');
     const steps = t('home.steps');
 
