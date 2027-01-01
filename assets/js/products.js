@@ -30,8 +30,7 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32', '4× RFID', 'TFT', 'MQTT', 'Web-UI'],
     version: 'v1.3.3',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/ams-c/display-vertical.png',
-    heroFit: 'contain',
+    hero: 'assets/screenshots/ams-c/mockup.png',
     gallery: [
       ['assets/screenshots/ams-c/web-overview.png', 'Web-UI · Übersicht mit NFC-Slots, AMS-Fächern und Klima'],
       ['assets/screenshots/ams-c/web-printer.png', 'Web-UI · Drucker & MQTT-Konfiguration'],
