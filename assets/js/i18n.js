@@ -642,5 +642,32 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Display · Write progress',
     ],
     flashNote: 'This firmware is built for the Guition JC8048W550 with ESP32-S3-N16R8, 5″ display and RC522.'
+  },
+  'bambuddy-p4': {
+    tagline: 'Bambuddy server natively on the Waveshare ESP32-P4',
+    short: 'Native ESP-IDF port of the Bambuddy server with microSD, Ethernet, Wi-Fi 6 and React web UI.',
+    description: 'BambuTagger-BamBuddy-P4 ports the Bambuddy server natively to C++/ESP-IDF for the Waveshare ESP32-P4-NANO-WIFI6-DB. SQLite database, archives, library, backups and the React SPA live on the microSD card; Ethernet, Wi-Fi 6/Bluetooth 5 LE via the ESP32-C5 co-processor and a largely compatible Bambuddy API turn the ESP32-P4 into a standalone server without Linux.',
+    highlights: [
+      'Native C++/ESP-IDF reimplementation instead of Python/FastAPI on Linux',
+      'Persistent microSD storage: SQLite, archives, library, backups and SPA',
+      'Waveshare ESP32-P4-NANO-WIFI6-DB with 100 Mbps Ethernet and Wi-Fi 6 via ESP32-C5',
+      'Compatible Bambuddy HTTP API, data model and React web UI with BambuTagger branding',
+      'Host simulator with demo mode, test suite and upstream sync tools'
+    ],
+    specs: [
+      ['Hardware', 'Waveshare ESP32-P4-NANO-WIFI6-DB (ESP32-P4, 32 MB PSRAM, 16 MB flash)'],
+      ['Wireless', 'ESP32-C5: Wi-Fi 6 (2.4/5 GHz) + Bluetooth 5 LE via ESP-Hosted'],
+      ['Network', '100 Mbps Ethernet (RJ45)'],
+      ['Storage', 'microSD (4-bit SDMMC) for SQLite, archives, library and SPA'],
+      ['Software', 'Native C++ / ESP-IDF 5.5, React SPA, host simulator'],
+      ['License', 'AGPL-3.0']
+    ],
+    chips: ['ESP32-P4', 'ESP-IDF', 'Bambuddy', 'Ethernet', 'microSD'],
+    gallery: [
+      'Web UI simulation · Overview with board, storage and auth status',
+      'Web UI simulation · Full page with demo login and API overview',
+      'Mockup · 3D-printed enclosure with BambuTagger logo and BamBuddy P4 lettering'
+    ],
+    flashNote: 'No public firmware has been released for BamBuddy-P4 yet. The current development state, build instructions and the host simulator are available in the GitHub repository.'
   }
 };

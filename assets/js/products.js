@@ -533,5 +533,48 @@ window.BAMBUTAGGER_PRODUCTS = [
       { key: 'default', label: 'Guition JC8048W550 (ESP32-S3)', chip: 'ESP32-S3', version: '2.1.6', manifest: 'firmware/tagbuddy.json', file: 'firmware/tagbuddy-2.1.6.bin' }
     ],
     flashNote: 'Die Firmware ist für das Guition JC8048W550 mit ESP32-S3-N16R8, 5″-Display und RC522 gebaut.'
+  },
+  {
+    slug: 'bambuddy-p4',
+    name: 'BamBuddy P4',
+    fullName: 'BambuTagger-BamBuddy-P4',
+    repo: 'BambuTagger-BamBuddy-P4',
+    category: 'infra',
+    categoryLabel: 'Bridges & Server',
+    tagline: 'Bambuddy-Server nativ auf dem Waveshare ESP32-P4',
+    short: 'Native ESP-IDF-Portierung des Bambuddy-Servers mit microSD, Ethernet, Wi-Fi 6 und React-Weboberfläche.',
+    description: 'BambuTagger-BamBuddy-P4 portiert den Bambuddy-Server nativ nach C++/ESP-IDF für das Waveshare ESP32-P4-NANO-WIFI6-DB. SQLite-Datenbank, Archive, Bibliothek, Backups und die React-SPA liegen auf der microSD-Karte; Ethernet, Wi-Fi 6/Bluetooth 5 LE über ESP32-C5 und eine weitgehend kompatible Bambuddy-API machen den ESP32-P4 zum eigenständigen Server ohne Linux.',
+    highlights: [
+      'Native C++/ESP-IDF-Neuimplementierung statt Python/FastAPI auf Linux',
+      'Persistenter Speicher auf microSD: SQLite, Archive, Bibliothek, Backups und SPA',
+      'Waveshare ESP32-P4-NANO-WIFI6-DB mit 100-Mbit-Ethernet und Wi-Fi 6 über ESP32-C5',
+      'Kompatible Bambuddy-HTTP-API, Datenmodell und React-Weboberfläche mit BambuTagger-Branding',
+      'Host-Simulator mit Demo-Modus, Testsuite und Upstream-Sync-Werkzeugen'
+    ],
+    specs: [
+      ['Hardware', 'Waveshare ESP32-P4-NANO-WIFI6-DB (ESP32-P4, 32 MB PSRAM, 16 MB Flash)'],
+      ['Funk', 'ESP32-C5: Wi-Fi 6 (2,4/5 GHz) + Bluetooth 5 LE via ESP-Hosted'],
+      ['Netzwerk', '100-Mbit-Ethernet (RJ45)'],
+      ['Speicher', 'microSD (SDMMC 4-Bit) für SQLite, Archive, Bibliothek und SPA'],
+      ['Software', 'Native C++ / ESP-IDF 5.5, React-SPA, Host-Simulator'],
+      ['Lizenz', 'AGPL-3.0']
+    ],
+    chips: ['ESP32-P4', 'ESP-IDF', 'Bambuddy', 'Ethernet', 'microSD'],
+    license: 'AGPL-3.0',
+    hero: 'assets/screenshots/bambuddy-p4/mockup.png',
+    gallery: [
+      ['assets/screenshots/bambuddy-p4/simulation-overview.png', 'Web-UI-Simulation · Übersicht mit Board-, Speicher- und Auth-Status'],
+      ['assets/screenshots/bambuddy-p4/simulation-full.png', 'Web-UI-Simulation · Vollständige Seite mit Demo-Login und API-Übersicht'],
+      ['assets/screenshots/bambuddy-p4/mockup.png', 'Mockup · 3D-gedrucktes Gehäuse mit BambuTagger-Logo und BamBuddy-P4-Schriftzug']
+    ],
+    pdfs: [
+      ['English', 'BambuTagger-BamBuddy-P4-en.pdf'],
+      ['Deutsch', 'BambuTagger-BamBuddy-P4-de.pdf']
+    ],
+    models: [
+      { label: 'BambuTagger-BamBuddy-P4', file: 'BambuTagger-BamBuddy-P4.3mf' },
+    ],
+    firmware: [],
+    flashNote: 'Für BamBuddy-P4 ist noch keine öffentliche Firmware veröffentlicht. Der aktuelle Entwicklungsstand, die Build-Anleitung und der Host-Simulator stehen im GitHub-Repository.'
   }
 ];
