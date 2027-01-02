@@ -439,10 +439,10 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'This firmware is built for the Seeed Studio XIAO ESP32-S3. Other ESP32-S3 boards need matching flash/PSRAM and a WS2812 on GPIO48.'
   },
-  'knomi': {
+  'facebuddy': {
     tagline: 'Modern firmware for the BIGTREETECH Panda Knomi',
     short: 'Round 240×240 display with six themes, 16 animated reactions and custom GIFs.',
-    description: 'BambuTagger-Knomi replaces the BIGTREETECH Panda Knomi firmware with a modern interface configured entirely in the browser. Six colour themes, animated vector reactions and custom GIFs make every print state visible.',
+    description: 'BambuTagger-FaceBuddy replaces the BIGTREETECH Panda Knomi firmware with a modern interface configured entirely in the browser. Six colour themes, animated vector reactions and custom GIFs make every print state visible.',
     highlights: [
       '6 vector themes, custom accent colour, clock, temperatures, job name, brightness and 180° rotation',
       '16 reaction slots for every print state – built-in animations or custom GIFs',

@@ -58,7 +58,7 @@ Für die Aufnahme neuer Firmware-Versionen:
 | BambuTagger-ViewBuddy | Sunton ESP32-8048S043 | v1.4.2 |
 | BambuTagger-DryBuddy | M5Stack Basic (ESP32) | v1.1.0 |
 | BambuTagger-LinkBuddy | Seeed XIAO ESP32-S3 | v1.1.9 |
-| BambuTagger-Knomi | Panda Knomi (ESP32-WROVER) | v1.1.4 |
+| BambuTagger-FaceBuddy | Panda Knomi (ESP32-WROVER) | v1.1.5 |
 | BambuTagger-LabelBuddy | M5Stack Atom Lite (ESP32-PICO-D4) | v1.4.1 |
 | BambuTagger-ShelfBuddy | WT32-SC01 Plus | v1.1.1 |
 | BambuTagger-SpoolBuddy | WT32-SC01 Plus, Panda Touch, Sunton ESP32-8048S043/8048S070 × Brother QL/Label Printer | v3.3.1 |

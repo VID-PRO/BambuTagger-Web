@@ -47,16 +47,16 @@
       "manifestName": "LinkBuddy · Seeed XIAO ESP32-S3"
     }
   ],
-  "knomi": [
+  "facebuddy": [
     {
       "key": "default",
       "label": "Panda Knomi (ESP32-WROVER)",
       "chipFamily": "ESP32",
-      "version": "1.1.4",
-      "file": "knomi-1.1.4.bin",
-      "sha256": "233b41c088c831eccd1b9014450902950b5c666eeea9b353875830c54d0c1e05",
-      "manifest": "knomi.json",
-      "manifestName": "Knomi · Panda Knomi (ESP32-WROVER)"
+      "version": "1.1.5",
+      "file": "facebuddy-1.1.5.bin",
+      "sha256": "4a9a081ef004f918c681009b53c24c3da7ed93b949c0a4e38fff4d25dbb2bc38",
+      "manifest": "facebuddy.json",
+      "manifestName": "FaceBuddy · Panda Knomi (ESP32-WROVER)"
     }
   ],
   "labelbuddy": [

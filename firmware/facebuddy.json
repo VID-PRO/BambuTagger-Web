@@ -1,13 +1,13 @@
 {
-  "name": "Knomi · Panda Knomi (ESP32-WROVER)",
-  "version": "1.1.4",
+  "name": "FaceBuddy · Panda Knomi (ESP32-WROVER)",
+  "version": "1.1.5",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32",
       "parts": [
         {
-          "path": "knomi-1.1.4.bin",
+          "path": "facebuddy-1.1.5.bin",
           "offset": 0
         }
       ]
