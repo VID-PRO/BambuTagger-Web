@@ -290,14 +290,15 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32', 'TCP 9100', 'BLE', 'Bluetooth', 'OTA'],
     version: 'v1.4.1',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/labelbuddy/overview.png',
+    hero: 'assets/screenshots/labelbuddy/mockup.png',
     gallery: [
       ['assets/screenshots/labelbuddy/overview.png', 'Web-UI · Übersicht mit Bridge-Status und Kennzahlen'],
       ['assets/screenshots/labelbuddy/printer.png', 'Web-UI · Bluetooth-Drucker, Etikett und Ausrichtung'],
       ['assets/screenshots/labelbuddy/ql.png', 'Web-UI · virtueller Brother QL-600'],
       ['assets/screenshots/labelbuddy/network.png', 'Web-UI · Netzwerk'],
       ['assets/screenshots/labelbuddy/guide.png', 'Web-UI · Anleitung'],
-      ['assets/screenshots/labelbuddy/firmware.png', 'Web-UI · Firmware & OTA']
+      ['assets/screenshots/labelbuddy/firmware.png', 'Web-UI · Firmware & OTA'],
+      ['assets/screenshots/labelbuddy/mockup.png', 'Mockup · 3D-gedrucktes Gehäuse']
     ],
     pdfs: [
       ['English', 'BambuTagger-LabelBuddy-en.pdf'],

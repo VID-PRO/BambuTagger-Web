@@ -504,7 +504,8 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Virtual Brother QL-600',
       'Web UI · Network',
       'Web UI · Guide',
-      'Web UI · Firmware & OTA'
+      'Web UI · Firmware & OTA',
+      'Mockup · 3D-printed enclosure'
     ],
     flashNote: 'This firmware is built for the M5Stack Atom Lite. After flashing, the device opens the Wi-Fi network BambuTagger-LabelBuddy (password 987654321).'
   },
