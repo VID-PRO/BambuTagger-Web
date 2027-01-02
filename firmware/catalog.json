@@ -61,14 +61,24 @@
   ],
   "labelbuddy": [
     {
-      "key": "default",
+      "key": "atom",
       "label": "M5Stack Atom Lite (ESP32-PICO-D4)",
       "chipFamily": "ESP32",
-      "version": "1.4.1",
-      "file": "labelbuddy-1.4.1.bin",
-      "sha256": "2cc7ed572a1d581b5d8df507c900a0236e496c7030cc735e7bf39cbb2997608f",
+      "version": "1.5.0",
+      "file": "labelbuddy-1.5.0.bin",
+      "sha256": "ca6ddeeabe91bb8d84571c632ce8685bea3858fe21edc4ceeade2195736eb7c5",
       "manifest": "labelbuddy.json",
-      "manifestName": "LabelBuddy · M5Stack Atom Lite (ESP32-PICO-D4)"
+      "manifestName": "LabelBuddy — M5Stack Atom Lite (ESP32-PICO-D4)"
+    },
+    {
+      "key": "s3",
+      "label": "ESP32-S3 SuperMini",
+      "chipFamily": "ESP32-S3",
+      "version": "1.5.0",
+      "file": "labelbuddy-s3-1.5.0.bin",
+      "sha256": "fe0baef23c92aeb764dbabd49162194c76323585c27468959e2caa8fbaf90e27",
+      "manifest": "labelbuddy-s3.json",
+      "manifestName": "LabelBuddy — ESP32-S3 SuperMini"
     }
   ],
   "shelfbuddy": [

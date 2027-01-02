@@ -1,0 +1,16 @@
+{
+  "name": "LabelBuddy — ESP32-S3 SuperMini",
+  "version": "1.5.0",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "labelbuddy-s3-1.5.0.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

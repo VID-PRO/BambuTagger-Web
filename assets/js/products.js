@@ -271,24 +271,24 @@ window.BAMBUTAGGER_PRODUCTS = [
     category: 'infra',
     categoryLabel: 'Bridges & Server',
     tagline: 'Brother-QL-600- und Bluetooth-Etikettendrucker-Bridge',
-    short: 'Ein M5Stack Atom Lite macht aus Netzwerk-Etikettendruckern einen QL-600-kompatiblen BambuTagger-Drucker.',
-    description: 'LabelBuddy läuft auf einem M5Stack Atom Lite und emuliert einen Brother QL-600 im Netzwerk. BambuTagger und Bambuddy senden ihre Etiketten per TCP 9100 an den Atom Lite, der sie an einen Clabel CT221B per Bluetooth LE oder einen Bixolon SPP-R200II per Bluetooth Classic weiterreicht.',
+    short: 'M5Stack Atom Lite oder ESP32-S3 SuperMini machen aus Netzwerk-Etikettendruckern einen QL-600-kompatiblen BambuTagger-Drucker.',
+    description: 'LabelBuddy läuft auf einem M5Stack Atom Lite oder ESP32-S3 SuperMini und emuliert einen Brother QL-600 im Netzwerk. BambuTagger und Bambuddy senden ihre Etiketten per TCP 9100 an das Gerät, das sie an einen Clabel CT221B per Bluetooth LE (beide Boards) oder einen Bixolon SPP-R200II per Bluetooth Classic (nur Atom Lite) weiterreicht.',
     highlights: [
       'Brother-QL-600-Emulation auf TCP Port 9100 mit Raster-Parser und 32-Byte-Statusblock',
-      'Unterstützt Clabel CT221B (BLE/TSPL) und Bixolon SPP-R200II (SPP/ESC-POS)',
+      'Clabel CT221B (BLE/TSPL) auf Atom Lite und ESP32-S3 SuperMini; Bixolon SPP-R200II (SPP/ESC-POS) nur auf dem Atom Lite',
       'Medienbreiten von 12 bis 62 mm sowie DK-11201 und DK-11209',
       'Automatische 90°-Korrektur, Einpassung und Sicherheitsrand in der Weboberfläche',
       'GitHub-OTA, Status-LED, Captive Portal und vollständige Weboberfläche im LinkBuddy-Stil'
     ],
     specs: [
-      ['Hardware', 'M5Stack Atom Lite (ESP32-PICO-D4, 4 MB Flash)'],
+      ['Hardware', 'M5Stack Atom Lite (ESP32-PICO-D4) oder ESP32-S3 SuperMini (4 MB Flash)'],
       ['Netzwerk', 'WLAN 2,4 GHz, TCP 9100, Captive Portal'],
-      ['Bluetooth', 'BLE (NimBLE) oder Bluetooth Classic SPP'],
-      ['Zielgeräte', 'Clabel CT221B, Bixolon SPP-R200II'],
+      ['Bluetooth', 'BLE (NimBLE); Bluetooth Classic SPP zusätzlich nur auf dem Atom Lite'],
+      ['Zielgeräte', 'Clabel CT221B; Bixolon SPP-R200II nur mit Atom Lite'],
       ['Lizenz', 'AGPL-3.0']
     ],
-    chips: ['ESP32', 'TCP 9100', 'BLE', 'Bluetooth', 'OTA'],
-    version: 'v1.4.1',
+    chips: ['ESP32', 'ESP32-S3', 'TCP 9100', 'BLE', 'OTA'],
+    version: 'v1.5.0',
     license: 'AGPL-3.0',
     hero: 'assets/screenshots/labelbuddy/mockup.png',
     gallery: [
@@ -308,9 +308,10 @@ window.BAMBUTAGGER_PRODUCTS = [
       { label: 'BambuTagger-LabelBuddy', file: 'BambuTagger-LabelBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'M5Stack Atom Lite (ESP32-PICO-D4)', chip: 'ESP32', version: '1.4.1', manifest: 'firmware/labelbuddy.json', file: 'firmware/labelbuddy-1.4.1.bin' }
+      { key: 'atom', label: 'M5Stack Atom Lite (ESP32-PICO-D4)', chip: 'ESP32', version: '1.5.0', manifest: 'firmware/labelbuddy.json', file: 'firmware/labelbuddy-1.5.0.bin' },
+      { key: 's3', label: 'ESP32-S3 SuperMini', chip: 'ESP32-S3', version: '1.5.0', manifest: 'firmware/labelbuddy-s3.json', file: 'firmware/labelbuddy-s3-1.5.0.bin' }
     ],
-    flashNote: 'Die Firmware ist für den M5Stack Atom Lite gebaut. Nach dem Flashen öffnet das Gerät das WLAN BambuTagger-LabelBuddy (Passwort 987654321).'
+    flashNote: 'Wähle M5Stack Atom Lite für CT221B (BLE) und Bixolon SPP-R200II (Bluetooth Classic) oder ESP32-S3 SuperMini für CT221B (BLE). Nach dem Flashen öffnet das Gerät das WLAN BambuTagger-LabelBuddy (Passwort 987654321).'
   },
   {
     slug: 'shelfbuddy',
