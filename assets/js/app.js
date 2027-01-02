@@ -391,7 +391,6 @@
         <div class="card-body">
           <div class="card-meta">
             <span>${escapeHtml(product.fullName)}</span>
-            <span>${escapeHtml(product.version)}</span>
           </div>
           <h3 class="card-title"><a href="#/produkt/${product.slug}">${escapeHtml(product.name)}</a></h3>
           <p class="card-tagline">${escapeHtml(productText(product, 'tagline'))}</p>
@@ -445,7 +444,6 @@
             <div class="detail-badges">
               <span class="badge badge-accent">${escapeHtml(categoryLabel(product.category))}</span>
               ${product.firmware.length ? `<span class="badge badge-flash">${icon('bolt')} ${escapeHtml(t('common.webFlash'))}</span>` : ''}
-              <span class="badge badge-neutral">${escapeHtml(product.version)}</span>
               <span class="badge badge-neutral">${escapeHtml(product.license)}</span>
             </div>
             <h1 class="detail-title" id="productTitle">${escapeHtml(product.name)}</h1>
@@ -471,7 +469,7 @@
             </div>
             <div class="frame-caption">
               <span><strong>${escapeHtml(product.fullName)}</strong> · ${escapeHtml(t('common.screenshot'))}</span>
-              <span>${escapeHtml(chips[0] || '')} · ${escapeHtml(product.version)}</span>
+              <span>${escapeHtml(chips[0] || '')}</span>
             </div>
           </div>
         </section>
@@ -567,7 +565,6 @@
               <p class="flash-text">${escapeHtml(flashNote)}</p>
             </div>
             <div class="flash-meta-pills">
-              <span class="badge badge-neutral">${escapeHtml(product.version)}</span>
               <span class="badge badge-neutral">${escapeHtml(t('common.code'))}</span>
             </div>
           </div>
@@ -634,7 +631,6 @@
             <p class="flash-text">${escapeHtml(t('flasher.text'))}</p>
             <div class="flash-meta-pills">
               <span class="badge badge-accent">${icon('bolt')} ${escapeHtml(t('common.webSerial'))}</span>
-              <span class="badge badge-neutral">v${escapeHtml(first.version)}</span>
               <span class="badge badge-neutral">${escapeHtml(variantsLabel(variants.length))}</span>
             </div>
           </div>
@@ -711,7 +707,6 @@
         info.innerHTML = `
           <span class="chip">${escapeHtml(variant.label)}</span>
           <span class="chip">${escapeHtml(variant.chip)}</span>
-          <span>${escapeHtml(t('common.firmwareVersion'))} <strong>v${escapeHtml(variant.version)}</strong></span>
         `;
       }
       if (download) {

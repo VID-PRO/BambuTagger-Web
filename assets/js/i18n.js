@@ -331,7 +331,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Sensor', 'BME280 (temperature & humidity)'],
       ['Lighting', '4× WS2812'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT/TLS, captive portal'],
-      ['Firmware', 'v1.3.3'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32', '4× RFID', 'TFT', 'MQTT', 'Web UI'],
@@ -366,7 +365,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Printers', 'Bambu Lab, up to 4 devices'],
       ['Connection', 'MQTT/TLS on the local network, FTPS'],
       ['Storage', 'NVS for persistent configuration'],
-      ['Firmware', 'v1.4.1'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', '800×480', 'MQTT', 'Camera', 'Touch'],
@@ -402,7 +400,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Outputs', 'Heater GPIO26, fan GPIO16 (relay/SSR/MOSFET)'],
       ['Safety', 'Over-temperature cutoff at 75 °C, sensor timeout, latched error, fan cooldown'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT, Home Assistant Discovery, ArduinoOTA, GitHub OTA'],
-      ['Firmware', 'v1.0.10'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32', 'M5Stack', 'Dryer', 'MQTT', 'Web UI'],
@@ -430,7 +427,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Ports', '1883 MQTT, 8883 MQTT/TLS, 990 FTPS, Web UI'],
       ['Clients', 'Up to 10 local MQTT clients'],
       ['Status LED', 'WS2812 on GPIO48'],
-      ['Firmware', 'v1.1.8'],
       ['License', 'GPL-3.0']
     ],
     chips: ['ESP32-S3', 'MQTT', 'TLS', 'Camera', 'FTPS'],
@@ -459,7 +455,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Display', 'Round 240×240 display'],
       ['Memory', '16 MB flash, 8 MB PSRAM'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT/TLS, captive portal'],
-      ['Firmware', 'v1.1.4'],
       ['License', 'GPL-3.0']
     ],
     chips: ['ESP32', 'Round display', 'MQTT', 'GIFs', 'Web UI'],
@@ -499,7 +494,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Network', '2.4 GHz Wi-Fi, TCP 9100, captive portal'],
       ['Bluetooth', 'BLE (NimBLE) or Bluetooth Classic SPP'],
       ['Target devices', 'Clabel CT221B, Bixolon SPP-R200II'],
-      ['Firmware', 'v1.4.1'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32', 'TCP 9100', 'BLE', 'Bluetooth', 'OTA'],
@@ -530,7 +524,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['RFID', 'RC522 on the 8-pin I/O connector'],
       ['Climate', 'I²C on the DEBUG header (SDA GPIO43, SCL GPIO44)'],
       ['Connectivity', '2.4 GHz Wi-Fi, Bambuddy API, WLED, MQTT'],
-      ['Firmware', 'v1.0.6'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'Touch', 'RFID', 'WLED', 'Home Assistant'],
@@ -561,7 +554,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['NFC', 'PN532 / compatible NFC modules'],
       ['Scale (optional)', 'NAU7802 or HX711, built-in or separate depending on board'],
       ['Integration', 'Bambuddy API, WLED spool search'],
-      ['Firmware', 'v3.3.1'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'NFC', 'Bambuddy', 'ESPHome', 'Touch'],
@@ -596,7 +588,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Alternative', 'BIQU Panda Status (ESP32-C3, 25 LEDs on GPIO 5)'],
       ['LED', 'WS2812B, 1–300 LEDs'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT/TLS or Bambu Cloud'],
-      ['Firmware', 'v1.0.4'],
       ['License', 'GPL-3.0']
     ],
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web UI'],
@@ -626,7 +617,6 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['RFID', 'RC522 (SPI)'],
       ['Storage', 'FAT partition (~12 MB) for dumps and offline packs'],
       ['Connectivity', '2.4 GHz Wi-Fi, Web UI, GitHub API'],
-      ['Firmware', 'v2.1.5'],
       ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', '5″ Touch', 'RC522', 'NFC', 'OTA'],
