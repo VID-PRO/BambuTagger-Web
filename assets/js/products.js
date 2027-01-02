@@ -448,13 +448,14 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web-UI'],
     version: 'v1.0.5',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/glowbuddy/overview.png',
+    hero: 'assets/screenshots/glowbuddy/mockup.png',
     gallery: [
       ['assets/screenshots/glowbuddy/overview.png', 'Web-UI · Übersicht mit Live-LED-Vorschau und Druckerdaten'],
       ['assets/screenshots/glowbuddy/printer.png', 'Web-UI · Drucker & MQTT'],
       ['assets/screenshots/glowbuddy/leds.png', 'Web-UI · LEDs, Farben & Helligkeit'],
       ['assets/screenshots/glowbuddy/network.png', 'Web-UI · Netzwerk'],
-      ['assets/screenshots/glowbuddy/firmware.png', 'Web-UI · Firmware & OTA']
+      ['assets/screenshots/glowbuddy/firmware.png', 'Web-UI · Firmware & OTA'],
+      ['assets/screenshots/glowbuddy/mockup.png', 'Mockup · P2S-Riser mit LED-Leiste']
     ],
     pdfs: [
       ['English', 'BambuTagger-GlowBuddy-en.pdf'],

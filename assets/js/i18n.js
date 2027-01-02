@@ -597,7 +597,8 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Printer & MQTT',
       'Web UI · LEDs, colours & brightness',
       'Web UI · Network',
-      'Web UI · Firmware & OTA'
+      'Web UI · Firmware & OTA',
+      'Mockup · P2S riser with LED strip'
     ],
     flashNote: 'Choose ESP32-S3 for a standard dev board or ESP32-C3 for the BIQU Panda Status with its 25 built-in LEDs.'
   },
