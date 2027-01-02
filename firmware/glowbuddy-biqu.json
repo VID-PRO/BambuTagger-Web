@@ -1,0 +1,16 @@
+{
+  "name": "GlowBuddy · BIQU Panda Status (ESP32-C3)",
+  "version": "1.0.5",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-C3",
+      "parts": [
+        {
+          "path": "glowbuddy-biqu-1.0.5.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

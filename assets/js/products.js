@@ -1,15 +1,15 @@
 /* Product catalogue for the BambuTagger showcase site. */
 window.BAMBUTAGGER_PRODUCTS = [
   {
-    slug: 'ams-c',
-    name: 'AMS-C',
-    fullName: 'BambuTagger-AMS-C',
-    repo: 'BambuTagger-AMS-C',
+    slug: 'traybuddy',
+    name: 'TrayBuddy',
+    fullName: 'BambuTagger-TrayBuddy',
+    repo: 'BambuTagger-TrayBuddy',
     category: 'rfid',
     categoryLabel: 'RFID & Spulen',
     tagline: 'Multi-Spulen-NFC-Leser für Bambu Lab Drucker',
     short: 'Vier RC522-Leser, Live-AMS-Sync per MQTT und lokale Anzeige auf dem 240×240-TFT.',
-    description: 'AMS-C verbindet vier NFC-Leser mit deinem Bambu-Lab-Drucker und hält die AMS-Fächer live synchron. Spulen-Tags werden lokal gelesen, über MQTT mit dem Drucker abgeglichen und auf dem kleinen TFT sowie in der eingebetteten Weboberfläche angezeigt.',
+    description: 'TrayBuddy verbindet vier NFC-Leser mit deinem Bambu-Lab-Drucker und hält die AMS-Fächer live synchron. Spulen-Tags werden lokal gelesen, über MQTT mit dem Drucker abgeglichen und auf dem kleinen TFT sowie in der eingebetteten Weboberfläche angezeigt.',
     highlights: [
       '4× RC522 auf gemeinsamem SPI-Bus mit automatischer Erkennung von Bambu Lab, SpoolEase, TigerTag, OpenTag3D und OpenSpool',
       'Live-AMS-Sync per MQTT inklusive BMCU-Unterstützung und ams_filament_setting-Kommandos',
@@ -27,31 +27,31 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32', '4× RFID', 'TFT', 'MQTT', 'Web-UI'],
-    version: 'v1.3.3',
+    version: 'v1.3.4',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/ams-c/mockup.png',
+    hero: 'assets/screenshots/traybuddy/mockup.png',
     gallery: [
-      ['assets/screenshots/ams-c/web-overview.png', 'Web-UI · Übersicht mit NFC-Slots, AMS-Fächern und Klima'],
-      ['assets/screenshots/ams-c/web-printer.png', 'Web-UI · Drucker & MQTT-Konfiguration'],
-      ['assets/screenshots/ams-c/web-network.png', 'Web-UI · Netzwerk & Gerätename'],
-      ['assets/screenshots/ams-c/web-firmware.png', 'Web-UI · Firmware, OTA & Werkseinstellungen'],
-      ['assets/screenshots/ams-c/display-vertical.png', '240×240-TFT · kompakte Ansicht'],
-      ['assets/screenshots/ams-c/display-grid.png', '240×240-TFT · Slot-Raster'],
-      ['assets/screenshots/ams-c/display-printer-ams.png', '240×240-TFT · AMS-Fächer'],
-      ['assets/screenshots/ams-c/display-ota.png', '240×240-TFT · OTA-Fortschritt'],
-      ['assets/screenshots/ams-c/hardware-tft01.jpg', 'Hardware · TFT-Modul'],
-      ['assets/screenshots/ams-c/hardware-tft02.jpg', 'Hardware · Aufbau']
+      ['assets/screenshots/traybuddy/web-overview.png', 'Web-UI · Übersicht mit NFC-Slots, AMS-Fächern und Klima'],
+      ['assets/screenshots/traybuddy/web-printer.png', 'Web-UI · Drucker & MQTT-Konfiguration'],
+      ['assets/screenshots/traybuddy/web-network.png', 'Web-UI · Netzwerk & Gerätename'],
+      ['assets/screenshots/traybuddy/web-firmware.png', 'Web-UI · Firmware, OTA & Werkseinstellungen'],
+      ['assets/screenshots/traybuddy/display-vertical.png', '240×240-TFT · kompakte Ansicht'],
+      ['assets/screenshots/traybuddy/display-grid.png', '240×240-TFT · Slot-Raster'],
+      ['assets/screenshots/traybuddy/display-printer-ams.png', '240×240-TFT · AMS-Fächer'],
+      ['assets/screenshots/traybuddy/display-ota.png', '240×240-TFT · OTA-Fortschritt'],
+      ['assets/screenshots/traybuddy/hardware-tft01.jpg', 'Hardware · TFT-Modul'],
+      ['assets/screenshots/traybuddy/hardware-tft02.jpg', 'Hardware · Aufbau']
     ],
     pdfs: [
-      ['English', 'BambuTagger-AMS-C-en.pdf'],
-      ['Deutsch', 'BambuTagger-AMS-C-de.pdf']
+      ['English', 'BambuTagger-TrayBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-TrayBuddy-de.pdf']
     ],
     models: [
-      { label: 'BambuTagger-AMS', file: 'BambuTagger-AMS.3mf' },
-      { label: 'BambuTagger-AMS-AMS', file: 'BambuTagger-AMS-AMS.3mf' },
+      { label: 'BambuTagger-TrayBuddy', file: 'BambuTagger-TrayBuddy.3mf' },
+      { label: 'BambuTagger-TrayBuddy-AMS', file: 'BambuTagger-TrayBuddy-AMS.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'ESP32 Dev Module', chip: 'ESP32', version: '1.3.3', manifest: 'firmware/ams-c.json', file: 'firmware/ams-c-1.3.3.bin' }
+      { key: 'default', label: 'ESP32 Dev Module', chip: 'ESP32', version: '1.3.4', manifest: 'firmware/traybuddy.json', file: 'firmware/traybuddy-1.3.4.bin' }
     ],
     flashNote: 'Verbinde das ESP32-Board per USB-C und halte es bei Bedarf im Bootloader-Modus. Die Firmware wird als Factory-Image ab Adresse 0x0 geschrieben.'
   },
@@ -135,7 +135,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32', 'M5Stack', 'Trockner', 'MQTT', 'Web-UI'],
-    version: 'v1.0.10',
+    version: 'v1.1.0',
     license: 'AGPL-3.0',
     hero: 'assets/screenshots/drybuddy/mockup.png',
     gallery: [
@@ -151,20 +151,20 @@ window.BAMBUTAGGER_PRODUCTS = [
       { label: 'BambuTagger-DryBuddy', file: 'BambuTagger-DryBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'M5Stack Basic (ESP32)', chip: 'ESP32', version: '1.0.10', manifest: 'firmware/drybuddy.json', file: 'firmware/drybuddy-1.0.10.bin' }
+      { key: 'default', label: 'M5Stack Basic (ESP32)', chip: 'ESP32', version: '1.1.0', manifest: 'firmware/drybuddy.json', file: 'firmware/drybuddy-1.1.0.bin' }
     ],
     flashNote: 'Die Firmware ist für den M5Stack Basic / Core (ESP32) gebaut und wird als Factory-Image ab Adresse 0x0 geschrieben. Nicht für M5Stack Core2 oder CoreS3 geeignet.'
   },
   {
-    slug: 'gateway',
-    name: 'Gateway',
-    fullName: 'BambuTagger-Gateway',
-    repo: 'BambuTagger-Gateway',
+    slug: 'linkbuddy',
+    name: 'LinkBuddy',
+    fullName: 'BambuTagger-LinkBuddy',
+    repo: 'BambuTagger-LinkBuddy',
     category: 'infra',
     categoryLabel: 'Bridges & Server',
     tagline: 'MQTT-, Kamera- und FTPS-Bridge für Bambu Lab',
     short: 'Hebt das 3-Verbindungslimit auf und teilt MQTT, Kamera und FTPS mit bis zu zehn Clients.',
-    description: 'Das Gateway baut eine einzige MQTT/TLS-Verbindung zum Drucker auf und stellt sie lokalen Clients über Port 1883 und 8883 zur Verfügung. Zusätzlich proxyt es Kamera-Streams und FTPS und meldet sich per SSDP und mDNS als Bambu-Drucker an.',
+    description: 'Das LinkBuddy baut eine einzige MQTT/TLS-Verbindung zum Drucker auf und stellt sie lokalen Clients über Port 1883 und 8883 zur Verfügung. Zusätzlich proxyt es Kamera-Streams und FTPS und meldet sich per SSDP und mDNS als Bambu-Drucker an.',
     highlights: [
       'MQTT-Multiplexer für bis zu 10 lokale Clients auf Port 1883 (plain) und 8883 (TLS)',
       'TLS-Terminierung mit generierter Bambu-artiger Zertifikatskette',
@@ -174,32 +174,32 @@ window.BAMBUTAGGER_PRODUCTS = [
     ],
     specs: [
       ['Board', 'Seeed Studio XIAO ESP32-S3 (8 MB Flash, 8 MB PSRAM)'],
-      ['Konnektivität', 'WLAN 2,4 GHz + Fallback-AP BambuTagger-Gateway'],
+      ['Konnektivität', 'WLAN 2,4 GHz + Fallback-AP BambuTagger-LinkBuddy'],
       ['Ports', '1883 MQTT, 8883 MQTT/TLS, 990 FTPS, Web-UI'],
       ['Clients', 'Bis zu 10 lokale MQTT-Clients'],
       ['Status-LED', 'WS2812 auf GPIO48'],
       ['Lizenz', 'GPL-3.0']
     ],
     chips: ['ESP32-S3', 'MQTT', 'TLS', 'Kamera', 'FTPS'],
-    version: 'v1.1.8',
+    version: 'v1.1.9',
     license: 'GPL-3.0',
-    hero: 'assets/screenshots/gateway/overview.png',
+    hero: 'assets/screenshots/linkbuddy/overview.png',
     gallery: [
-      ['assets/screenshots/gateway/overview.png', 'Web-UI · Übersicht mit Clients, Ports und Status'],
-      ['assets/screenshots/gateway/printer.png', 'Web-UI · Druckerkonfiguration'],
-      ['assets/screenshots/gateway/network.png', 'Web-UI · Netzwerk'],
-      ['assets/screenshots/gateway/guide.png', 'Web-UI · Anleitung inklusive Zertifikatsvertrauen'],
-      ['assets/screenshots/gateway/firmware.png', 'Web-UI · Firmware & OTA']
+      ['assets/screenshots/linkbuddy/overview.png', 'Web-UI · Übersicht mit Clients, Ports und Status'],
+      ['assets/screenshots/linkbuddy/printer.png', 'Web-UI · Druckerkonfiguration'],
+      ['assets/screenshots/linkbuddy/network.png', 'Web-UI · Netzwerk'],
+      ['assets/screenshots/linkbuddy/guide.png', 'Web-UI · Anleitung inklusive Zertifikatsvertrauen'],
+      ['assets/screenshots/linkbuddy/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
-      ['English', 'BambuTagger-Gateway-en.pdf'],
-      ['Deutsch', 'BambuTagger-Gateway-de.pdf']
+      ['English', 'BambuTagger-LinkBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-LinkBuddy-de.pdf']
     ],
     models: [
-      { label: 'BambuTagger-Gateway', file: 'BambuTagger-Gateway.3mf' },
+      { label: 'BambuTagger-LinkBuddy', file: 'BambuTagger-LinkBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'Seeed XIAO ESP32-S3', chip: 'ESP32-S3', version: '1.1.8', manifest: 'firmware/gateway.json', file: 'firmware/gateway-1.1.8.bin' }
+      { key: 'default', label: 'Seeed XIAO ESP32-S3', chip: 'ESP32-S3', version: '1.1.9', manifest: 'firmware/linkbuddy.json', file: 'firmware/linkbuddy-1.1.9.bin' }
     ],
     flashNote: 'Die Firmware ist für das Seeed Studio XIAO ESP32-S3 gebaut. Andere ESP32-S3-Boards benötigen entsprechenden Flash/PSRAM und eine WS2812 an GPIO48.'
   },
@@ -277,7 +277,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       'Unterstützt Clabel CT221B (BLE/TSPL) und Bixolon SPP-R200II (SPP/ESC-POS)',
       'Medienbreiten von 12 bis 62 mm sowie DK-11201 und DK-11209',
       'Automatische 90°-Korrektur, Einpassung und Sicherheitsrand in der Weboberfläche',
-      'GitHub-OTA, Status-LED, Captive Portal und vollständige Weboberfläche im Gateway-Stil'
+      'GitHub-OTA, Status-LED, Captive Portal und vollständige Weboberfläche im LinkBuddy-Stil'
     ],
     specs: [
       ['Hardware', 'M5Stack Atom Lite (ESP32-PICO-D4, 4 MB Flash)'],
@@ -333,7 +333,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'Touch', 'RFID', 'WLED', 'Home Assistant'],
-    version: 'v1.0.6',
+    version: 'v1.1.1',
     license: 'AGPL-3.0',
     hero: 'assets/screenshots/shelfbuddy/mockup.png?v=3',
     gallery: [
@@ -352,7 +352,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       { label: 'BambuTagger-ShelfBuddy', file: 'BambuTagger-ShelfBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'WT32-SC01 Plus', chip: 'ESP32-S3', version: '1.0.6', manifest: 'firmware/shelfbuddy.json', file: 'firmware/shelfbuddy-1.0.6.bin' }
+      { key: 'default', label: 'WT32-SC01 Plus', chip: 'ESP32-S3', version: '1.1.1', manifest: 'firmware/shelfbuddy.json', file: 'firmware/shelfbuddy-1.1.1.bin' }
     ],
     flashNote: 'Die Firmware ist für den WT32-SC01 Plus gebaut. Nach dem Flashen startet das Gerät im Setup-AP, falls noch kein WLAN konfiguriert ist.'
   },
@@ -421,15 +421,15 @@ window.BAMBUTAGGER_PRODUCTS = [
     flashNote: 'Wähle Board und Etikettendrucker-Variante passend zu deiner Hardware. Alle SpoolBuddy-Images sind Factory-Images für ESP32-S3 und werden ab Adresse 0x0 geflasht.'
   },
   {
-    slug: 'status',
-    name: 'Status',
-    fullName: 'BambuTagger-Status',
-    repo: 'BambuTagger-Status',
+    slug: 'glowbuddy',
+    name: 'GlowBuddy',
+    fullName: 'BambuTagger-GlowBuddy',
+    repo: 'BambuTagger-GlowBuddy',
     category: 'display',
     categoryLabel: 'Displays & Bedienung',
     tagline: 'ESP32-Statuslicht für Bambu-Lab-3D-Drucker',
     short: 'WS2812B-LED-Streifen zeigt 12 Druckzustände mit Animationen, Farben und Live-Vorschau.',
-    description: 'BambuTagger-Status steuert einen WS2812B-LED-Streifen passend zum aktuellen Druckerzustand. Zwölf Zustände mit eigenen Farben und Animationen machen den Druckfortschritt schon aus der Entfernung sichtbar – konfiguriert über eine moderne Weboberfläche mit Live-Vorschau.',
+    description: 'BambuTagger-GlowBuddy steuert einen WS2812B-LED-Streifen passend zum aktuellen Druckerzustand. Zwölf Zustände mit eigenen Farben und Animationen machen den Druckfortschritt schon aus der Entfernung sichtbar – konfiguriert über eine moderne Weboberfläche mit Live-Vorschau.',
     highlights: [
       '12 Druckzustände mit eigenen Farben und Animationen – von Bereit bis Fehler',
       'Live-Vorschau des LED-Streifens im Browser und Testzustände direkt am Gerät',
@@ -445,39 +445,39 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'GPL-3.0']
     ],
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web-UI'],
-    version: 'v1.0.4',
+    version: 'v1.0.5',
     license: 'GPL-3.0',
-    hero: 'assets/screenshots/status/overview.png',
+    hero: 'assets/screenshots/glowbuddy/overview.png',
     gallery: [
-      ['assets/screenshots/status/overview.png', 'Web-UI · Übersicht mit Live-LED-Vorschau und Druckerdaten'],
-      ['assets/screenshots/status/printer.png', 'Web-UI · Drucker & MQTT'],
-      ['assets/screenshots/status/leds.png', 'Web-UI · LEDs, Farben & Helligkeit'],
-      ['assets/screenshots/status/network.png', 'Web-UI · Netzwerk'],
-      ['assets/screenshots/status/firmware.png', 'Web-UI · Firmware & OTA']
+      ['assets/screenshots/glowbuddy/overview.png', 'Web-UI · Übersicht mit Live-LED-Vorschau und Druckerdaten'],
+      ['assets/screenshots/glowbuddy/printer.png', 'Web-UI · Drucker & MQTT'],
+      ['assets/screenshots/glowbuddy/leds.png', 'Web-UI · LEDs, Farben & Helligkeit'],
+      ['assets/screenshots/glowbuddy/network.png', 'Web-UI · Netzwerk'],
+      ['assets/screenshots/glowbuddy/firmware.png', 'Web-UI · Firmware & OTA']
     ],
     pdfs: [
-      ['English', 'BambuTagger-Status-en.pdf'],
-      ['Deutsch', 'BambuTagger-Status-de.pdf']
+      ['English', 'BambuTagger-GlowBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-GlowBuddy-de.pdf']
     ],
     models: [
-      { label: 'P2S Riser', file: 'BambuTagger-Status-P2S.3mf' },
+      { label: 'P2S Riser', file: 'BambuTagger-GlowBuddy-P2S.3mf' },
     ],
     firmware: [
-      { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.4', manifest: 'firmware/status-esp32s3.json', file: 'firmware/status-esp32s3-1.0.4.bin' },
-      { key: 'biqu', label: 'BIQU Panda Status (ESP32-C3)', chip: 'ESP32-C3', version: '1.0.4', manifest: 'firmware/status-biqu.json', file: 'firmware/status-biqu-1.0.4.bin' }
+      { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.5', manifest: 'firmware/glowbuddy-esp32s3.json', file: 'firmware/glowbuddy-esp32s3-1.0.5.bin' },
+      { key: 'biqu', label: 'BIQU Panda Status (ESP32-C3)', chip: 'ESP32-C3', version: '1.0.5', manifest: 'firmware/glowbuddy-biqu.json', file: 'firmware/glowbuddy-biqu-1.0.5.bin' }
     ],
     flashNote: 'Wähle ESP32-S3 für ein Standard-Dev-Board oder ESP32-C3 für das BIQU Panda Status mit seinen 25 verbauten LEDs.'
   },
   {
-    slug: 'touch',
-    name: 'Touch',
-    fullName: 'BambuTagger-Touch',
-    repo: 'BambuTagger-Touch',
+    slug: 'tagbuddy',
+    name: 'TagBuddy',
+    fullName: 'BambuTagger-TagBuddy',
+    repo: 'BambuTagger-TagBuddy',
     category: 'rfid',
     categoryLabel: 'RFID & Spulen',
     tagline: 'Bambu-Lab-Spulen-RFID-Tags lesen, klonen und schreiben',
     short: '5-Zoll-Touchgerät mit RC522, BambuMan-Katalog, Tag-Bibliothek und Etikettendrucker-Anbindung.',
-    description: 'BambuTagger-Touch ist ein eigenständiges 5-Zoll-Touchgerät zum Lesen, Klonen und Schreiben von Bambu-Lab-Spulen-RFID-Tags. Es unterstützt TigerTag, OpenSpool, OpenTag3D und SpoolEase, durchsucht den BambuMan-Katalog und verwaltet lokale Dump-Bibliotheken.',
+    description: 'BambuTagger-TagBuddy ist ein eigenständiges 5-Zoll-Touchgerät zum Lesen, Klonen und Schreiben von Bambu-Lab-Spulen-RFID-Tags. Es unterstützt TigerTag, OpenSpool, OpenTag3D und SpoolEase, durchsucht den BambuMan-Katalog und verwaltet lokale Dump-Bibliotheken.',
     highlights: [
       'Bambu-Lab-MIFARE-Classic-1K-Tags lesen, klonen und schreiben – inklusive Magic-Card-Generationen',
       'TigerTag, OpenSpool, OpenTag3D und SpoolEase lesen und neue Tags mit Farb- und Materialwahl erstellen',
@@ -494,36 +494,36 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', '5″ Touch', 'RC522', 'NFC', 'OTA'],
-    version: 'v2.1.5',
+    version: 'v2.1.6',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/touch/mockup.png',
+    hero: 'assets/screenshots/tagbuddy/mockup.png',
     gallery: [
-      ['assets/screenshots/touch/overview.png', 'Web-UI · Übersicht mit Statusleiste und Schnellzugriffen'],
-      ['assets/screenshots/touch/local-library.png', 'Web-UI · Lokale Bibliothek im FAT-Speicher'],
-      ['assets/screenshots/touch/bambuman-library.png', 'Web-UI · BambuMan-Katalog'],
-      ['assets/screenshots/touch/github-library.png', 'Web-UI · GitHub-Bibliothek'],
-      ['assets/screenshots/touch/config.png', 'Web-UI · Konfiguration & WLAN'],
-      ['assets/screenshots/touch/ota.png', 'Web-UI · Firmware & OTA'],
-      ['assets/screenshots/touch/system.png', 'Web-UI · System'],
-      ['assets/screenshots/touch/display-read.png', 'Display · Tag lesen'],
-      ['assets/screenshots/touch/display-write-menu.png', 'Display · Schreibmenü'],
-      ['assets/screenshots/touch/display-bambuman-library.png', 'Display · BambuMan-Bibliothek'],
-      ['assets/screenshots/touch/display-color-picker.png', 'Display · Farbauswahl'],
-      ['assets/screenshots/touch/display-github-library.png', 'Display · GitHub-Bibliothek'],
-      ['assets/screenshots/touch/display-library.png', 'Display · Bibliothek'],
-      ['assets/screenshots/touch/display-system.png', 'Display · System'],
-      ['assets/screenshots/touch/display-tag-info.png', 'Display · Tag-Informationen'],
-      ['assets/screenshots/touch/display-write-progress.png', 'Display · Schreibfortschritt'],
+      ['assets/screenshots/tagbuddy/overview.png', 'Web-UI · Übersicht mit Statusleiste und Schnellzugriffen'],
+      ['assets/screenshots/tagbuddy/local-library.png', 'Web-UI · Lokale Bibliothek im FAT-Speicher'],
+      ['assets/screenshots/tagbuddy/bambuman-library.png', 'Web-UI · BambuMan-Katalog'],
+      ['assets/screenshots/tagbuddy/github-library.png', 'Web-UI · GitHub-Bibliothek'],
+      ['assets/screenshots/tagbuddy/config.png', 'Web-UI · Konfiguration & WLAN'],
+      ['assets/screenshots/tagbuddy/ota.png', 'Web-UI · Firmware & OTA'],
+      ['assets/screenshots/tagbuddy/system.png', 'Web-UI · System'],
+      ['assets/screenshots/tagbuddy/display-read.png', 'Display · Tag lesen'],
+      ['assets/screenshots/tagbuddy/display-write-menu.png', 'Display · Schreibmenü'],
+      ['assets/screenshots/tagbuddy/display-bambuman-library.png', 'Display · BambuMan-Bibliothek'],
+      ['assets/screenshots/tagbuddy/display-color-picker.png', 'Display · Farbauswahl'],
+      ['assets/screenshots/tagbuddy/display-github-library.png', 'Display · GitHub-Bibliothek'],
+      ['assets/screenshots/tagbuddy/display-library.png', 'Display · Bibliothek'],
+      ['assets/screenshots/tagbuddy/display-system.png', 'Display · System'],
+      ['assets/screenshots/tagbuddy/display-tag-info.png', 'Display · Tag-Informationen'],
+      ['assets/screenshots/tagbuddy/display-write-progress.png', 'Display · Schreibfortschritt'],
     ],
     pdfs: [
-      ['English', 'BambuTagger-Touch-en.pdf'],
-      ['Deutsch', 'BambuTagger-Touch-de.pdf']
+      ['English', 'BambuTagger-TagBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-TagBuddy-de.pdf']
     ],
     models: [
-      { label: 'BambuTagger-Touch', file: 'BambuTagger-Touch.3mf' },
+      { label: 'BambuTagger-TagBuddy', file: 'BambuTagger-TagBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'Guition JC8048W550 (ESP32-S3)', chip: 'ESP32-S3', version: '2.1.5', manifest: 'firmware/touch.json', file: 'firmware/touch-2.1.5.bin' }
+      { key: 'default', label: 'Guition JC8048W550 (ESP32-S3)', chip: 'ESP32-S3', version: '2.1.6', manifest: 'firmware/tagbuddy.json', file: 'firmware/tagbuddy-2.1.6.bin' }
     ],
     flashNote: 'Die Firmware ist für das Guition JC8048W550 mit ESP32-S3-N16R8, 5″-Display und RC522 gebaut.'
   }

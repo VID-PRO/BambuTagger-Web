@@ -1,13 +1,13 @@
 {
   "name": "ShelfBuddy · WT32-SC01 Plus",
-  "version": "1.0.6",
+  "version": "1.1.1",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "shelfbuddy-1.0.6.bin",
+          "path": "shelfbuddy-1.1.1.bin",
           "offset": 0
         }
       ]

@@ -1,14 +1,14 @@
 {
-  "ams-c": [
+  "traybuddy": [
     {
       "key": "default",
       "label": "ESP32 Dev Module",
       "chipFamily": "ESP32",
-      "version": "1.3.3",
-      "file": "ams-c-1.3.3.bin",
-      "sha256": "3fb52c77cbdff5393ec6288f34b1e238d27991418b9b89f3e885038bc807400e",
-      "manifest": "ams-c.json",
-      "manifestName": "AMS-C · ESP32 Dev Module"
+      "version": "1.3.4",
+      "file": "traybuddy-1.3.4.bin",
+      "sha256": "144555500d7d0c98e6d2642a1fc21753df0c1af0fc0c45473d7023b5770fab79",
+      "manifest": "traybuddy.json",
+      "manifestName": "TrayBuddy · ESP32 Dev Module"
     }
   ],
   "console": [
@@ -28,23 +28,23 @@
       "key": "default",
       "label": "M5Stack Basic (ESP32)",
       "chipFamily": "ESP32",
-      "version": "1.0.10",
-      "file": "drybuddy-1.0.10.bin",
-      "sha256": "cb979091b6af0a6fd08a14b319fa03af27d6149e69ccf51b4a75588108148a3c",
+      "version": "1.1.0",
+      "file": "drybuddy-1.1.0.bin",
+      "sha256": "f501ece6f70acd9004794bec98b721e07b8c37367bd5ff69e8023b6f89f0df3e",
       "manifest": "drybuddy.json",
       "manifestName": "DryBuddy · M5Stack Basic (ESP32)"
     }
   ],
-  "gateway": [
+  "linkbuddy": [
     {
       "key": "default",
       "label": "Seeed XIAO ESP32-S3",
       "chipFamily": "ESP32-S3",
-      "version": "1.1.8",
-      "file": "gateway-1.1.8.bin",
-      "sha256": "1f233a2b38acbe0cbaadbf4c9199b5c84d89cd1a475cfd38cfee7e23dea9972e",
-      "manifest": "gateway.json",
-      "manifestName": "Gateway · Seeed XIAO ESP32-S3"
+      "version": "1.1.9",
+      "file": "linkbuddy-1.1.9.bin",
+      "sha256": "a2d1dec1bf38c55f75d1d17924ef5a70ddb51ded23912942e7307e2abd3833e4",
+      "manifest": "linkbuddy.json",
+      "manifestName": "LinkBuddy · Seeed XIAO ESP32-S3"
     }
   ],
   "knomi": [
@@ -76,9 +76,9 @@
       "key": "default",
       "label": "WT32-SC01 Plus",
       "chipFamily": "ESP32-S3",
-      "version": "1.0.6",
-      "file": "shelfbuddy-1.0.6.bin",
-      "sha256": "d192762785411a1ae24a95488026624d2e407e3a590083473955c3ff63fd08a9",
+      "version": "1.1.1",
+      "file": "shelfbuddy-1.1.1.bin",
+      "sha256": "7c67abd5d1f2f3e2a09a466b09c7b8115ec3833cb677af4da0be475027179157",
       "manifest": "shelfbuddy.json",
       "manifestName": "ShelfBuddy · WT32-SC01 Plus"
     }
@@ -165,38 +165,38 @@
       "manifestName": "SpoolBuddy · Sunton ESP32-8048S070 · Label Printer"
     }
   ],
-  "status": [
+  "glowbuddy": [
     {
       "key": "esp32s3",
       "label": "ESP32-S3",
       "chipFamily": "ESP32-S3",
-      "version": "1.0.4",
-      "file": "status-esp32s3-1.0.4.bin",
-      "sha256": "8d7fcbb716a7972c02960afab2499c8dd4d466e8fc7bd988ea5003282b82df45",
-      "manifest": "status-esp32s3.json",
-      "manifestName": "Status · ESP32-S3"
+      "version": "1.0.5",
+      "file": "glowbuddy-esp32s3-1.0.5.bin",
+      "sha256": "4b6135386f3a5f580590ac1a78661db777339b791c6cc84fad88d2a97c106901",
+      "manifest": "glowbuddy-esp32s3.json",
+      "manifestName": "GlowBuddy · ESP32-S3"
     },
     {
       "key": "biqu",
       "label": "BIQU Panda Status (ESP32-C3)",
       "chipFamily": "ESP32-C3",
-      "version": "1.0.4",
-      "file": "status-biqu-1.0.4.bin",
-      "sha256": "876aeecf8c5d923c456cff5fb2bf26504d5bff7f0b7ab96fe3037b30e683b493",
-      "manifest": "status-biqu.json",
-      "manifestName": "Status · BIQU Panda Status (ESP32-C3)"
+      "version": "1.0.5",
+      "file": "glowbuddy-biqu-1.0.5.bin",
+      "sha256": "2fac227f62ea4843bb4355dbfc2569fce3f908f473762ca7fc4289cef2f28b74",
+      "manifest": "glowbuddy-biqu.json",
+      "manifestName": "GlowBuddy · BIQU Panda Status (ESP32-C3)"
     }
   ],
-  "touch": [
+  "tagbuddy": [
     {
       "key": "default",
       "label": "Guition JC8048W550 (ESP32-S3)",
       "chipFamily": "ESP32-S3",
-      "version": "2.1.5",
-      "file": "touch-2.1.5.bin",
-      "sha256": "d424d42f57aadc4654fa2e6da0bb10d675e3447afaf2a866eb3f1ae6eff66bae",
-      "manifest": "touch.json",
-      "manifestName": "Touch · Guition JC8048W550 (ESP32-S3)"
+      "version": "2.1.6",
+      "file": "tagbuddy-2.1.6.bin",
+      "sha256": "267568cfdadb434a856952c8e13cb12e449815d39de0fbe2514b632f10341aa0",
+      "manifest": "tagbuddy.json",
+      "manifestName": "TagBuddy · Guition JC8048W550 (ESP32-S3)"
     }
   ]
 }

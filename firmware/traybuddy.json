@@ -1,0 +1,16 @@
+{
+  "name": "TrayBuddy · ESP32 Dev Module",
+  "version": "1.3.4",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "parts": [
+        {
+          "path": "traybuddy-1.3.4.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

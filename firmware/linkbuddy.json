@@ -1,0 +1,16 @@
+{
+  "name": "LinkBuddy · Seeed XIAO ESP32-S3",
+  "version": "1.1.9",
+  "new_install_prompt_erase": true,
+  "builds": [
+    {
+      "chipFamily": "ESP32-S3",
+      "parts": [
+        {
+          "path": "linkbuddy-1.1.9.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

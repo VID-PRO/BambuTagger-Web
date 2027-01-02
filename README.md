@@ -9,7 +9,7 @@ Moderne Produktseite für alle BambuTagger-Projekte im Dark/Mint-Farbschema der 
 - PDF-Downloads (Deutsch/Englisch) direkt von GitHub, sofern im jeweiligen Repository vorhanden
 - Link zum GitHub-Repository und zu den GitHub-Releases jedes Projekts
 - Browser-Flasher auf Basis von [ESP Web Tools](https://esphome.github.io/esp-web-tools/) für alle Produkte mit veröffentlichter Firmware
-- Mehrere Firmware-Varianten pro Produkt (z. B. Board-/Druckerauswahl bei SpoolBuddy oder ESP32-S3/ESP32-C3 bei Status)
+- Mehrere Firmware-Varianten pro Produkt (z. B. Board-/Druckerauswahl bei SpoolBuddy oder ESP32-S3/ESP32-C3 bei GlowBuddy)
 - Sprachumschaltung Deutsch/Englisch (Oberfläche, Produkttexte, Screenshots-Beschreibungen, Flasher-Hinweise und Rechtstexte); die Auswahl wird im Browser gespeichert
 - Impressum und Haftungsausschluss unter `#/impressum` und `#/haftungsausschluss`
 - Responsive Layout für Desktop, Tablet und Smartphone
@@ -54,16 +54,16 @@ Für die Aufnahme neuer Firmware-Versionen:
 
 | Produkt | Variante(n) | Release |
 | --- | --- | --- |
-| BambuTagger-AMS-C | ESP32 Dev Module | v1.3.3 |
+| BambuTagger-TrayBuddy | ESP32 Dev Module | v1.3.4 |
 | BambuTagger-Console | Sunton ESP32-8048S043 | v1.4.1 |
-| BambuTagger-DryBuddy | M5Stack Basic (ESP32) | v1.0.10 |
-| BambuTagger-Gateway | Seeed XIAO ESP32-S3 | v1.1.8 |
+| BambuTagger-DryBuddy | M5Stack Basic (ESP32) | v1.1.0 |
+| BambuTagger-LinkBuddy | Seeed XIAO ESP32-S3 | v1.1.9 |
 | BambuTagger-Knomi | Panda Knomi (ESP32-WROVER) | v1.1.4 |
 | BambuTagger-LabelBuddy | M5Stack Atom Lite (ESP32-PICO-D4) | v1.4.1 |
-| BambuTagger-ShelfBuddy | WT32-SC01 Plus | v1.0.6 |
+| BambuTagger-ShelfBuddy | WT32-SC01 Plus | v1.1.1 |
 | BambuTagger-SpoolBuddy | WT32-SC01 Plus, Panda Touch, Sunton ESP32-8048S043/8048S070 × Brother QL/Label Printer | v3.3.1 |
-| BambuTagger-Status | ESP32-S3, BIQU Panda Status (ESP32-C3) | v1.0.4 |
-| BambuTagger-Touch | Guition JC8048W550 (ESP32-S3) | v2.1.5 |
+| BambuTagger-GlowBuddy | ESP32-S3, BIQU Panda Status (ESP32-C3) | v1.0.5 |
+| BambuTagger-TagBuddy | Guition JC8048W550 (ESP32-S3) | v2.1.6 |
 
 
 Die Firmware-Images und PDF-Dokumente stammen aus den jeweiligen BambuTagger-Repositories und stehen unter deren Lizenzen. Die Rechte an Logos, Screenshots und Dokumentationen liegen bei den jeweiligen Projekten.

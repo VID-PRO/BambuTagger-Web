@@ -313,10 +313,10 @@ window.BAMBUTAGGER_I18N = {
 
 /* English product copy, keyed by product slug. */
 window.BAMBUTAGGER_EN_PRODUCTS = {
-  'ams-c': {
+  'traybuddy': {
     tagline: 'Multi-spool NFC tag reader for Bambu Lab printers',
     short: 'Four RC522 readers, live AMS sync over MQTT and a local readout on the 240×240 TFT.',
-    description: 'AMS-C connects four NFC readers to your Bambu Lab printer and keeps the AMS slots in sync in real time. Spool tags are read locally, matched with the printer via MQTT and displayed both on the small TFT and in the embedded web interface.',
+    description: 'TrayBuddy connects four NFC readers to your Bambu Lab printer and keeps the AMS slots in sync in real time. Spool tags are read locally, matched with the printer via MQTT and displayed both on the small TFT and in the embedded web interface.',
     highlights: [
       '4× RC522 on a shared SPI bus with automatic detection of Bambu Lab, SpoolEase, TigerTag, OpenTag3D and OpenSpool',
       'Live AMS sync over MQTT including BMCU support and ams_filament_setting commands',
@@ -410,10 +410,10 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'This firmware is built for the M5Stack Basic / Core (ESP32) and is written as a factory image at address 0x0. Not suitable for M5Stack Core2 or CoreS3.'
   },
-  'gateway': {
+  'linkbuddy': {
     tagline: 'MQTT, camera and FTPS bridge for Bambu Lab',
     short: 'Lifts the 3-connection limit and shares MQTT, camera and FTPS with up to ten clients.',
-    description: 'The Gateway establishes a single MQTT/TLS connection to the printer and makes it available to local clients on ports 1883 and 8883. It also proxies camera streams and FTPS and advertises itself as a Bambu printer via SSDP and mDNS.',
+    description: 'The LinkBuddy establishes a single MQTT/TLS connection to the printer and makes it available to local clients on ports 1883 and 8883. It also proxies camera streams and FTPS and advertises itself as a Bambu printer via SSDP and mDNS.',
     highlights: [
       'MQTT multiplexer for up to 10 local clients on port 1883 (plain) and 8883 (TLS)',
       'TLS termination with a generated Bambu-style certificate chain',
@@ -423,7 +423,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     specs: [
       ['Board', 'Seeed Studio XIAO ESP32-S3 (8 MB flash, 8 MB PSRAM)'],
-      ['Connectivity', '2.4 GHz Wi-Fi + BambuTagger-Gateway fallback AP'],
+      ['Connectivity', '2.4 GHz Wi-Fi + BambuTagger-LinkBuddy fallback AP'],
       ['Ports', '1883 MQTT, 8883 MQTT/TLS, 990 FTPS, Web UI'],
       ['Clients', 'Up to 10 local MQTT clients'],
       ['Status LED', 'WS2812 on GPIO48'],
@@ -487,7 +487,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Supports Clabel CT221B (BLE/TSPL) and Bixolon SPP-R200II (SPP/ESC-POS)',
       'Media widths from 12 to 62 mm as well as DK-11201 and DK-11209',
       'Automatic 90° correction, fit modes and safety margin in the web interface',
-      'GitHub OTA, status LED, captive portal and full web interface in the Gateway style'
+      'GitHub OTA, status LED, captive portal and full web interface in the LinkBuddy style'
     ],
     specs: [
       ['Hardware', 'M5Stack Atom Lite (ESP32-PICO-D4, 4 MB flash)'],
@@ -572,10 +572,10 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'Choose the board and label printer variant that matches your hardware. All SpoolBuddy images are factory images for ESP32-S3 and are flashed at address 0x0.'
   },
-  'status': {
+  'glowbuddy': {
     tagline: 'ESP32 status light for Bambu Lab 3D printers',
     short: 'WS2812B LED strip shows 12 print states with animations, colours and live preview.',
-    description: 'BambuTagger-Status controls a WS2812B LED strip to match the current printer state. Twelve states with custom colours and animations make print progress visible from across the room – configured via a modern web interface with live preview.',
+    description: 'BambuTagger-GlowBuddy controls a WS2812B LED strip to match the current printer state. Twelve states with custom colours and animations make print progress visible from across the room – configured via a modern web interface with live preview.',
     highlights: [
       '12 print states with individual colours and animations – from ready to error',
       'Live LED strip preview in the browser and test states directly on the device',
@@ -600,10 +600,10 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'Choose ESP32-S3 for a standard dev board or ESP32-C3 for the BIQU Panda Status with its 25 built-in LEDs.'
   },
-  'touch': {
+  'tagbuddy': {
     tagline: 'Read, clone and write Bambu Lab spool RFID tags',
     short: '5-inch touch device with RC522, BambuMan catalogue, tag library and label printer support.',
-    description: 'BambuTagger-Touch is a standalone 5-inch touch device for reading, cloning and writing Bambu Lab filament spool RFID tags. It supports TigerTag, OpenSpool, OpenTag3D and SpoolEase, searches the BambuMan catalogue and manages local dump libraries.',
+    description: 'BambuTagger-TagBuddy is a standalone 5-inch touch device for reading, cloning and writing Bambu Lab filament spool RFID tags. It supports TigerTag, OpenSpool, OpenTag3D and SpoolEase, searches the BambuMan catalogue and manages local dump libraries.',
     highlights: [
       'Read, clone and write Bambu Lab MIFARE Classic 1K tags – including magic card generations',
       'Read TigerTag, OpenSpool, OpenTag3D and SpoolEase and create new tags with colour and material selection',
