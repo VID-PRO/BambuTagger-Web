@@ -55,7 +55,7 @@ Für die Aufnahme neuer Firmware-Versionen:
 | Produkt | Variante(n) | Release |
 | --- | --- | --- |
 | BambuTagger-TrayBuddy | ESP32 Dev Module | v1.3.4 |
-| BambuTagger-Console | Sunton ESP32-8048S043 | v1.4.1 |
+| BambuTagger-ViewBuddy | Sunton ESP32-8048S043 | v1.4.2 |
 | BambuTagger-DryBuddy | M5Stack Basic (ESP32) | v1.1.0 |
 | BambuTagger-LinkBuddy | Seeed XIAO ESP32-S3 | v1.1.9 |
 | BambuTagger-Knomi | Panda Knomi (ESP32-WROVER) | v1.1.4 |

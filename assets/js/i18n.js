@@ -348,10 +348,10 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
     ],
     flashNote: 'Connect the ESP32 board via USB-C and put it into bootloader mode if needed. The firmware is written as a factory image at address 0x0.'
   },
-  'console': {
+  'viewbuddy': {
     tagline: 'Multi-printer touch dashboard for Bambu Lab',
     short: 'Up to four printers on a single 800×480 touch display – with live MQTT, previews and camera.',
-    description: 'Console turns a Sunton ESP32-8048S043 into a standalone dashboard for up to four Bambu Lab printers. It shows progress, temperatures, remaining time, preview thumbnails and camera stills directly on the device and in the embedded web interface.',
+    description: 'ViewBuddy turns a Sunton ESP32-8048S043 into a standalone dashboard for up to four Bambu Lab printers. It shows progress, temperatures, remaining time, preview thumbnails and camera stills directly on the device and in the embedded web interface.',
     highlights: [
       'Up to 4 printers on one screen – grid overview and full-screen detail view',
       'Direct MQTT connection on the local network: nozzle temperature, bed, chamber, progress, layer, remaining time and speed',

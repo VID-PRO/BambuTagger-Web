@@ -56,15 +56,15 @@ window.BAMBUTAGGER_PRODUCTS = [
     flashNote: 'Verbinde das ESP32-Board per USB-C und halte es bei Bedarf im Bootloader-Modus. Die Firmware wird als Factory-Image ab Adresse 0x0 geschrieben.'
   },
   {
-    slug: 'console',
-    name: 'Console',
-    fullName: 'BambuTagger-Console',
-    repo: 'BambuTagger-Console',
+    slug: 'viewbuddy',
+    name: 'ViewBuddy',
+    fullName: 'BambuTagger-ViewBuddy',
+    repo: 'BambuTagger-ViewBuddy',
     category: 'display',
     categoryLabel: 'Displays & Bedienung',
     tagline: 'Multi-Drucker-Touchdashboard für Bambu Lab',
     short: 'Bis zu vier Drucker auf einem 800×480-Touchdisplay – mit Live-MQTT, Vorschau und Kamera.',
-    description: 'Die Console verwandelt ein Sunton ESP32-8048S043 in ein eigenständiges Dashboard für bis zu vier Bambu-Lab-Drucker. Sie zeigt Fortschritt, Temperaturen, Restzeit, Vorschaubilder und Kamerastills direkt am Gerät und in der eingebetteten Weboberfläche.',
+    description: 'ViewBuddy verwandelt ein Sunton ESP32-8048S043 in ein eigenständiges Dashboard für bis zu vier Bambu-Lab-Drucker. Sie zeigt Fortschritt, Temperaturen, Restzeit, Vorschaubilder und Kamerastills direkt am Gerät und in der eingebetteten Weboberfläche.',
     highlights: [
       'Bis zu 4 Drucker auf einem Bildschirm – Rasterübersicht und Vollbild-Detailansicht',
       'Direkte MQTT-Verbindung im LAN: Düsentemperatur, Bett, Kammer, Fortschritt, Layer, Restzeit und Tempo',
@@ -81,30 +81,30 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', '800×480', 'MQTT', 'Kamera', 'Touch'],
-    version: 'v1.4.1',
+    version: 'v1.4.2',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/console/mockup.png',
+    hero: 'assets/screenshots/viewbuddy/mockup.png',
     gallery: [
-      ['assets/screenshots/console/overview.png', 'Web-UI · Übersicht mit Druckerkarten, Fortschritt und Temperaturen'],
-      ['assets/screenshots/console/printer.png', 'Web-UI · Druckerkonfiguration'],
-      ['assets/screenshots/console/network.png', 'Web-UI · Netzwerk'],
-      ['assets/screenshots/console/guide.png', 'Web-UI · Anleitung'],
-      ['assets/screenshots/console/firmware.png', 'Web-UI · Firmware & OTA'],
-      ['assets/screenshots/console/display-overview.png', 'Display · Statusansicht'],
-      ['assets/screenshots/console/display-printer-settings.png', 'Display · Druckereinstellungen'],
-      ['assets/screenshots/console/display-status.png', 'Display · Detailstatus'],
-      ['assets/screenshots/console/display-wifi-settings.png', 'Display · WLAN-Einstellungen'],
-      ['assets/screenshots/console/hardware-main.jpg', 'Hardware · Sunton ESP32-8048S043']
+      ['assets/screenshots/viewbuddy/overview.png', 'Web-UI · Übersicht mit Druckerkarten, Fortschritt und Temperaturen'],
+      ['assets/screenshots/viewbuddy/printer.png', 'Web-UI · Druckerkonfiguration'],
+      ['assets/screenshots/viewbuddy/network.png', 'Web-UI · Netzwerk'],
+      ['assets/screenshots/viewbuddy/guide.png', 'Web-UI · Anleitung'],
+      ['assets/screenshots/viewbuddy/firmware.png', 'Web-UI · Firmware & OTA'],
+      ['assets/screenshots/viewbuddy/display-overview.png', 'Display · Statusansicht'],
+      ['assets/screenshots/viewbuddy/display-printer-settings.png', 'Display · Druckereinstellungen'],
+      ['assets/screenshots/viewbuddy/display-status.png', 'Display · Detailstatus'],
+      ['assets/screenshots/viewbuddy/display-wifi-settings.png', 'Display · WLAN-Einstellungen'],
+      ['assets/screenshots/viewbuddy/hardware-main.jpg', 'Hardware · Sunton ESP32-8048S043']
     ],
     pdfs: [
-      ['English', 'BambuTagger-Console-en.pdf'],
-      ['Deutsch', 'BambuTagger-Console-de.pdf']
+      ['English', 'BambuTagger-ViewBuddy-en.pdf'],
+      ['Deutsch', 'BambuTagger-ViewBuddy-de.pdf']
     ],
     models: [
-      { label: 'BambuTagger-Console', file: 'BambuTagger-Console.3mf' },
+      { label: 'BambuTagger-ViewBuddy', file: 'BambuTagger-ViewBuddy.3mf' },
     ],
     firmware: [
-      { key: 'default', label: 'Sunton ESP32-8048S043', chip: 'ESP32-S3', version: '1.4.1', manifest: 'firmware/console.json', file: 'firmware/console-1.4.1.bin' }
+      { key: 'default', label: 'Sunton ESP32-8048S043', chip: 'ESP32-S3', version: '1.4.2', manifest: 'firmware/viewbuddy.json', file: 'firmware/viewbuddy-1.4.2.bin' }
     ],
     flashNote: 'Die Firmware ist für das Sunton ESP32-8048S043 mit 800×480-Display und GT911-Touch ausgelegt.'
   },

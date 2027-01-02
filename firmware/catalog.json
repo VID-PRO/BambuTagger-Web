@@ -11,16 +11,16 @@
       "manifestName": "TrayBuddy · ESP32 Dev Module"
     }
   ],
-  "console": [
+  "viewbuddy": [
     {
       "key": "default",
       "label": "Sunton ESP32-8048S043",
       "chipFamily": "ESP32-S3",
-      "version": "1.4.1",
-      "file": "console-1.4.1.bin",
-      "sha256": "0f118b0ca78ed4928e3eabef5d9393c46bd4c92e6cfabcc572b1277b2727cb7e",
-      "manifest": "console.json",
-      "manifestName": "Console · Sunton ESP32-8048S043"
+      "version": "1.4.2",
+      "file": "viewbuddy-1.4.2.bin",
+      "sha256": "c63b0ddc1e51b524c83a1f016410ef95525bd3b371f63de744ecc2da3c7b4938",
+      "manifest": "viewbuddy.json",
+      "manifestName": "ViewBuddy · Sunton ESP32-8048S043"
     }
   ],
   "drybuddy": [
