@@ -1,13 +1,13 @@
 {
-  "name": "GlowBuddy · ESP32-S3",
-  "version": "1.0.5",
+  "name": "GlowBuddy — ESP32-S3",
+  "version": "1.0.6",
   "new_install_prompt_erase": true,
   "builds": [
     {
       "chipFamily": "ESP32-S3",
       "parts": [
         {
-          "path": "glowbuddy-esp32s3-1.0.5.bin",
+          "path": "glowbuddy-esp32s3-1.0.6.bin",
           "offset": 0
         }
       ]

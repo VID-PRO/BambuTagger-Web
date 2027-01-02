@@ -62,7 +62,7 @@ Für die Aufnahme neuer Firmware-Versionen:
 | BambuTagger-LabelBuddy | M5Stack Atom Lite (ESP32-PICO-D4), ESP32-S3 SuperMini | v1.5.0 |
 | BambuTagger-ShelfBuddy | WT32-SC01 Plus | v1.1.1 |
 | BambuTagger-SpoolBuddy | WT32-SC01 Plus, Panda Touch, Sunton ESP32-8048S043/8048S070 × Brother QL/Label Printer | v3.3.1 |
-| BambuTagger-GlowBuddy | ESP32-S3, BIQU Panda Status (ESP32-C3) | v1.0.5 |
+| BambuTagger-GlowBuddy | ESP32-S3, BIQU Panda Status (ESP32-C3) | v1.0.6 |
 | BambuTagger-TagBuddy | Guition JC8048W550 (ESP32-S3) | v2.1.6 |
 
 

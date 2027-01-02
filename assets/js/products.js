@@ -451,7 +451,7 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web-UI'],
-    version: 'v1.0.5',
+    version: 'v1.0.6',
     license: 'AGPL-3.0',
     hero: 'assets/screenshots/glowbuddy/mockup.png',
     gallery: [
@@ -470,8 +470,8 @@ window.BAMBUTAGGER_PRODUCTS = [
       { label: 'P2S Riser', file: 'BambuTagger-GlowBuddy-P2S.3mf' },
     ],
     firmware: [
-      { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.5', manifest: 'firmware/glowbuddy-esp32s3.json', file: 'firmware/glowbuddy-esp32s3-1.0.5.bin' },
-      { key: 'biqu', label: 'BIQU Panda Status (ESP32-C3)', chip: 'ESP32-C3', version: '1.0.5', manifest: 'firmware/glowbuddy-biqu.json', file: 'firmware/glowbuddy-biqu-1.0.5.bin' }
+      { key: 'esp32s3', label: 'ESP32-S3', chip: 'ESP32-S3', version: '1.0.6', manifest: 'firmware/glowbuddy-esp32s3.json', file: 'firmware/glowbuddy-esp32s3-1.0.6.bin' },
+      { key: 'biqu', label: 'BIQU Panda Status (ESP32-C3)', chip: 'ESP32-C3', version: '1.0.6', manifest: 'firmware/glowbuddy-biqu.json', file: 'firmware/glowbuddy-biqu-1.0.6.bin' }
     ],
     flashNote: 'Wähle ESP32-S3 für ein Standard-Dev-Board oder ESP32-C3 für das BIQU Panda Status mit seinen 25 verbauten LEDs.'
   },

@@ -180,9 +180,9 @@
       "key": "esp32s3",
       "label": "ESP32-S3",
       "chipFamily": "ESP32-S3",
-      "version": "1.0.5",
-      "file": "glowbuddy-esp32s3-1.0.5.bin",
-      "sha256": "4b6135386f3a5f580590ac1a78661db777339b791c6cc84fad88d2a97c106901",
+      "version": "1.0.6",
+      "file": "glowbuddy-esp32s3-1.0.6.bin",
+      "sha256": "c7663c086f43f4811e3afeb0653b0c33e2ce8befab8d652f28ce54dd86e36330",
       "manifest": "glowbuddy-esp32s3.json",
       "manifestName": "GlowBuddy · ESP32-S3"
     },
@@ -190,9 +190,9 @@
       "key": "biqu",
       "label": "BIQU Panda Status (ESP32-C3)",
       "chipFamily": "ESP32-C3",
-      "version": "1.0.5",
-      "file": "glowbuddy-biqu-1.0.5.bin",
-      "sha256": "2fac227f62ea4843bb4355dbfc2569fce3f908f473762ca7fc4289cef2f28b74",
+      "version": "1.0.6",
+      "file": "glowbuddy-biqu-1.0.6.bin",
+      "sha256": "83001200a674f204e2991ffae7f4fcbbf22f0e66c2ca9587a9344a19c14d6458",
       "manifest": "glowbuddy-biqu.json",
       "manifestName": "GlowBuddy · BIQU Panda Status (ESP32-C3)"
     }
