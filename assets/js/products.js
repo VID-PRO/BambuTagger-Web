@@ -304,6 +304,9 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['English', 'BambuTagger-LabelBuddy-en.pdf'],
       ['Deutsch', 'BambuTagger-LabelBuddy-de.pdf']
     ],
+    models: [
+      { label: 'BambuTagger-LabelBuddy', file: 'BambuTagger-LabelBuddy.3mf' },
+    ],
     firmware: [
       { key: 'default', label: 'M5Stack Atom Lite (ESP32-PICO-D4)', chip: 'ESP32', version: '1.4.1', manifest: 'firmware/labelbuddy.json', file: 'firmware/labelbuddy-1.4.1.bin' }
     ],
