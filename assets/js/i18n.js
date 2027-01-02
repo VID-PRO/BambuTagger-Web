@@ -427,7 +427,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Ports', '1883 MQTT, 8883 MQTT/TLS, 990 FTPS, Web UI'],
       ['Clients', 'Up to 10 local MQTT clients'],
       ['Status LED', 'WS2812 on GPIO48'],
-      ['License', 'GPL-3.0']
+      ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'MQTT', 'TLS', 'Camera', 'FTPS'],
     gallery: [
@@ -455,7 +455,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Display', 'Round 240×240 display'],
       ['Memory', '16 MB flash, 8 MB PSRAM'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT/TLS, captive portal'],
-      ['License', 'GPL-3.0']
+      ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32', 'Round display', 'MQTT', 'GIFs', 'Web UI'],
     gallery: [
@@ -588,7 +588,7 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       ['Alternative', 'BIQU Panda Status (ESP32-C3, 25 LEDs on GPIO 5)'],
       ['LED', 'WS2812B, 1–300 LEDs'],
       ['Connectivity', '2.4 GHz Wi-Fi, MQTT/TLS or Bambu Cloud'],
-      ['License', 'GPL-3.0']
+      ['License', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web UI'],
     gallery: [

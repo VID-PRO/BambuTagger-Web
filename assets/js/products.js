@@ -178,11 +178,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Ports', '1883 MQTT, 8883 MQTT/TLS, 990 FTPS, Web-UI'],
       ['Clients', 'Bis zu 10 lokale MQTT-Clients'],
       ['Status-LED', 'WS2812 auf GPIO48'],
-      ['Lizenz', 'GPL-3.0']
+      ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'MQTT', 'TLS', 'Kamera', 'FTPS'],
     version: 'v1.1.9',
-    license: 'GPL-3.0',
+    license: 'AGPL-3.0',
     hero: 'assets/screenshots/linkbuddy/overview.png',
     gallery: [
       ['assets/screenshots/linkbuddy/overview.png', 'Web-UI · Übersicht mit Clients, Ports und Status'],
@@ -225,11 +225,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Display', 'Rundes 240×240-Display'],
       ['Speicher', '16 MB Flash, 8 MB PSRAM'],
       ['Konnektivität', 'WLAN 2,4 GHz, MQTT/TLS, Captive-Portal'],
-      ['Lizenz', 'GPL-3.0']
+      ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32', 'Runddisplay', 'MQTT', 'GIFs', 'Web-UI'],
     version: 'v1.1.5',
-    license: 'GPL-3.0',
+    license: 'AGPL-3.0',
     hero: 'assets/screenshots/facebuddy/mockup.png',
     gallery: [
       ['assets/screenshots/facebuddy/overview.png', 'Web-UI · Übersicht mit Live-Vorschau des runden Displays'],
@@ -442,11 +442,11 @@ window.BAMBUTAGGER_PRODUCTS = [
       ['Alternative', 'BIQU Panda Status (ESP32-C3, 25 LEDs an GPIO 5)'],
       ['LED', 'WS2812B, 1–300 LEDs'],
       ['Konnektivität', 'WLAN 2,4 GHz, MQTT/TLS oder Bambu Cloud'],
-      ['Lizenz', 'GPL-3.0']
+      ['Lizenz', 'AGPL-3.0']
     ],
     chips: ['ESP32-S3', 'ESP32-C3', 'WS2812B', 'MQTT', 'Web-UI'],
     version: 'v1.0.5',
-    license: 'GPL-3.0',
+    license: 'AGPL-3.0',
     hero: 'assets/screenshots/glowbuddy/overview.png',
     gallery: [
       ['assets/screenshots/glowbuddy/overview.png', 'Web-UI · Übersicht mit Live-LED-Vorschau und Druckerdaten'],

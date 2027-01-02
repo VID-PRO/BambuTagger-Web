@@ -68,6 +68,10 @@ Für die Aufnahme neuer Firmware-Versionen:
 
 Die Firmware-Images und PDF-Dokumente stammen aus den jeweiligen BambuTagger-Repositories und stehen unter deren Lizenzen. Die Rechte an Logos, Screenshots und Dokumentationen liegen bei den jeweiligen Projekten.
 
+## Lizenz
+
+Dieses Projekt steht unter der **GNU Affero General Public License v3.0 (AGPL-3.0)** – siehe [LICENSE](LICENSE).
+
 ## Deployment
 
 Ein Push auf `main` startet den Workflow **Deploy GitHub Pages** und veröffentlicht die Seite unter `https://vid-pro.github.io/BambuTagger-Web/`. GitHub Pages muss im Repository auf **Source: GitHub Actions** eingestellt sein.
