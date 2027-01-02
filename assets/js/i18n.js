@@ -435,7 +435,8 @@ window.BAMBUTAGGER_EN_PRODUCTS = {
       'Web UI · Printer configuration',
       'Web UI · Network',
       'Web UI · Guide including certificate trust',
-      'Web UI · Firmware & OTA'
+      'Web UI · Firmware & OTA',
+      'Mockup · 3D-printed enclosure'
     ],
     flashNote: 'This firmware is built for the Seeed Studio XIAO ESP32-S3. Other ESP32-S3 boards need matching flash/PSRAM and a WS2812 on GPIO48.'
   },

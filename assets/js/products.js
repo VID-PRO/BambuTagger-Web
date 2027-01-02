@@ -183,13 +183,14 @@ window.BAMBUTAGGER_PRODUCTS = [
     chips: ['ESP32-S3', 'MQTT', 'TLS', 'Kamera', 'FTPS'],
     version: 'v1.1.9',
     license: 'AGPL-3.0',
-    hero: 'assets/screenshots/linkbuddy/overview.png',
+    hero: 'assets/screenshots/linkbuddy/mockup.png',
     gallery: [
       ['assets/screenshots/linkbuddy/overview.png', 'Web-UI · Übersicht mit Clients, Ports und Status'],
       ['assets/screenshots/linkbuddy/printer.png', 'Web-UI · Druckerkonfiguration'],
       ['assets/screenshots/linkbuddy/network.png', 'Web-UI · Netzwerk'],
       ['assets/screenshots/linkbuddy/guide.png', 'Web-UI · Anleitung inklusive Zertifikatsvertrauen'],
-      ['assets/screenshots/linkbuddy/firmware.png', 'Web-UI · Firmware & OTA']
+      ['assets/screenshots/linkbuddy/firmware.png', 'Web-UI · Firmware & OTA'],
+      ['assets/screenshots/linkbuddy/mockup.png', 'Mockup · 3D-gedrucktes Gehäuse']
     ],
     pdfs: [
       ['English', 'BambuTagger-LinkBuddy-en.pdf'],
